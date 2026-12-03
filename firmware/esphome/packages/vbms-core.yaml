@@ -1,0 +1,465 @@
+# Package for 18kpv-bms.yaml — Virtual BMS AGGREGATION CORE v1.6 (2026-11-29). Formerly packages/vbms-shadow.yaml
+#   (it began as the "shadow" stage: computing the values without transmitting). History:
+#   v1.1 share seeding; v1.2 stale ramp 30->60 s, steady-current share learning; v1.3 short setting names, number boxes,
+#   taper minimums 3.20 V; v1.4 SOC hold while a pack is stale, vbms_ready; v1.5 VBMS SOC from EG4 + 100Ah only
+#   (314Ah BMS SOC estimate drifts low; vbms_soc_use_314); v1.6 renamed to vbms-core.yaml, no logic change;
+#   v1.7 2026-12-02: pack protection is per pack and per direction — a protecting pack is left out of that direction
+#   and the others carry on with their shares renormalised (was: any protection text zeroed the whole bank).
+#   EG4 "Low Capacity" (bit 0x1000) is ignored: it was set at SOC 100 % / Standby, so the eg4_bms label is wrong.
+# Include from 18kpv-bms.yaml under packages:  vbms_core: !include packages/vbms-core.yaml
+# Computes the ONE battery the 18kPV sees, every second, from the three packs' RS485 data, and publishes it as
+# "VBMS …" sensors. packages/vbms-can-tx.yaml sends these values to the inverter. Runs entirely on the ESP (no HA inputs).
+#
+# Per-pack limits (FIXED = not readable over RS485; source noted). Change here, not in HA.
+substitutions:
+  vbms_eg4_ccl: "200"     # A  FIXED — EG4's own CAN frame 0x351 (2026-11-18): CCL 200 A
+  vbms_eg4_dcl: "200"     # A  FIXED — EG4's own CAN frame 0x351: DCL 200 A
+  vbms_eg4_cvl: "56.0"    # V  FIXED — EG4's own CAN frame 0x351: CVL 56.0 V
+  vbms_h1_ccl: "100"      # A  FIXED — 100Ah: 100 A BMS rating (wiring.md / label). PLACEHOLDER until manual checked
+  vbms_h1_dcl: "100"      # A  FIXED — same
+  vbms_hm_lim_default: "184.5"  # A  314Ah reg 0x19 "Current Limit" (read live; this is only the fallback before first read)
+  vbms_soc_use_314: "false"     # 314Ah SOC estimate excluded from VBMS SOC (drifts 8-12 pts low, 2026-11-28). "true" = include
+  # 314Ah: CCL = DCL = reg 0x19 (whether it means charge, discharge or both is UNCONFIRMED); CVL = reg 0x21.
+  # 100Ah: no CVL from the pack -> the bank ceiling applies.
+
+# ---------------------------------------------------------------- tunables (on the ESP, restored after reboot)
+number:
+  - platform: template
+    name: "Cell Ceiling (V)"
+    id: vbms_n_ceiling
+    device_id: dev_vbms
+    entity_category: config
+    unit_of_measurement: V
+    min_value: 3.40
+    max_value: 3.60
+    step: 0.01
+    initial_value: 3.50       # = 56.0 V, what the EG4 and 314Ah request today. User to confirm (3.45 = 55.2 V)
+    restore_value: true
+    optimistic: true
+    mode: box
+  - platform: template
+    name: "Inverter Max Chg (A)"
+    id: vbms_n_inv_chg
+    device_id: dev_vbms
+    entity_category: config
+    unit_of_measurement: A
+    min_value: 0
+    max_value: 250
+    step: 5
+    initial_value: 200
+    restore_value: true
+    optimistic: true
+    mode: box
+  - platform: template
+    name: "Inverter Max Dis (A)"
+    id: vbms_n_inv_dis
+    device_id: dev_vbms
+    entity_category: config
+    unit_of_measurement: A
+    min_value: 0
+    max_value: 250
+    step: 5
+    initial_value: 200
+    restore_value: true
+    optimistic: true
+    mode: box
+  - platform: template
+    name: "Chg Taper Start (V)"
+    id: vbms_n_taper_start
+    device_id: dev_vbms
+    entity_category: config
+    unit_of_measurement: V
+    min_value: 3.20
+    max_value: 3.60
+    step: 0.01
+    initial_value: 3.45       # max cell where CCL starts ramping down
+    restore_value: true
+    optimistic: true
+    mode: box
+  - platform: template
+    name: "Chg Taper End (V)"
+    id: vbms_n_taper_end
+    device_id: dev_vbms
+    entity_category: config
+    unit_of_measurement: V
+    min_value: 3.25
+    max_value: 3.65
+    step: 0.01
+    initial_value: 3.55       # max cell where CCL reaches 0
+    restore_value: true
+    optimistic: true
+    mode: box
+  - platform: template
+    name: "Chg Taper Floor (A)"
+    id: vbms_n_taper_floor
+    device_id: dev_vbms
+    entity_category: config
+    unit_of_measurement: A
+    min_value: 0
+    max_value: 50
+    step: 1
+    initial_value: 10         # CCL just below Taper End (lets balancing finish)
+    restore_value: true
+    optimistic: true
+    mode: box
+  - platform: template
+    name: "Dis Taper Start (V)"
+    id: vbms_n_dtaper_start
+    device_id: dev_vbms
+    entity_category: config
+    unit_of_measurement: V
+    min_value: 2.90
+    max_value: 3.20
+    step: 0.01
+    initial_value: 3.05       # min cell where DCL starts ramping down
+    restore_value: true
+    optimistic: true
+    mode: box
+  - platform: template
+    name: "Cell UV Soft (V)"
+    id: vbms_n_cell_uv
+    device_id: dev_vbms
+    entity_category: config
+    unit_of_measurement: V
+    min_value: 2.70
+    max_value: 3.10
+    step: 0.01
+    initial_value: 2.90       # min cell where DCL = 0; DVL = 16 x this
+    restore_value: true
+    optimistic: true
+    mode: box
+
+# ---------------------------------------------------------------- state
+globals:
+  - { id: vbms_hb_eg4, type: uint32_t, initial_value: '0' }   # millis() of last reading per pack
+  - { id: vbms_hb_hm,  type: uint32_t, initial_value: '0' }
+  - { id: vbms_hb_h1,  type: uint32_t, initial_value: '0' }
+  - { id: vbms_sh_chg, type: 'std::array<float, 3>', initial_value: '{NAN, NAN, NAN}' }   # learned current share, charging
+  - { id: vbms_sh_dis, type: 'std::array<float, 3>', initial_value: '{NAN, NAN, NAN}' }   # learned current share, discharging
+  - { id: vbms_cvl, type: float, initial_value: 'NAN' }
+  - { id: vbms_ccl, type: float, initial_value: '0' }
+  - { id: vbms_dcl, type: float, initial_value: '0' }
+  - { id: vbms_dvl, type: float, initial_value: 'NAN' }
+  - { id: vbms_flags, type: uint8_t, initial_value: '0' }    # bit7 charge enable, bit6 discharge enable, bit5 force charge (0x35C style)
+  - { id: vbms_ccl_why, type: std::string, initial_value: '""' }
+  - { id: vbms_dcl_why, type: std::string, initial_value: '""' }
+  - { id: vbms_alarm, type: std::string, initial_value: '""' }
+  - { id: vbms_soc, type: float, initial_value: 'NAN' }      # bank SOC, held while any pack is stale
+  - { id: vbms_ready, type: bool, initial_value: 'false' }  # all three packs have reported since boot
+
+# ---------------------------------------------------------------- the aggregation core (1 s)
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          // ---- heartbeats: register once, from each pack's voltage sensor
+          static bool hooked = false;
+          if (!hooked) {
+            id(eg4_v)->add_on_state_callback([](float) { id(vbms_hb_eg4) = millis(); });
+            id(hm_v)->add_on_state_callback([](float) { id(vbms_hb_hm) = millis(); });
+            id(h1_v)->add_on_state_callback([](float) { id(vbms_hb_h1) = millis(); });
+            hooked = true;
+          }
+          const uint32_t now = millis();
+          auto val = [](sensor::Sensor *s) -> float { return (s->has_state() && !std::isnan(s->state)) ? s->state : NAN; };
+          auto txt_alarm = [](text_sensor::TextSensor *t) -> bool {
+            if (!t->has_state()) return false;
+            const std::string &v = t->state;
+            return !v.empty() && v != "None" && v != "Normal";
+          };
+          const char *nm[3] = {"EG4", "314Ah", "100Ah"};
+          uint32_t hb[3] = {id(vbms_hb_eg4), id(vbms_hb_hm), id(vbms_hb_h1)};
+          float I[3]    = {val(id(eg4_i)), val(id(hm_i)), val(id(h1_i))};
+          float full[3] = {val(id(eg4_full)), val(id(hm_full)), val(id(h1_full))};
+          float hm_lim  = val(id(hm_ilim)); if (std::isnan(hm_lim) || hm_lim <= 0) hm_lim = ${vbms_hm_lim_default};
+          float ccl_p[3] = {${vbms_eg4_ccl}, hm_lim, ${vbms_h1_ccl}};
+          float dcl_p[3] = {${vbms_eg4_dcl}, hm_lim, ${vbms_h1_dcl}};
+          float ceiling_v = 16.0f * id(vbms_n_ceiling).state;
+
+          // ---- CVL = min(pack requests, ceiling)
+          float cvl = ceiling_v;
+          cvl = std::min(cvl, (float) ${vbms_eg4_cvl});
+          float hcv = val(id(hm_cv)); if (!std::isnan(hcv) && hcv > 40.0f) cvl = std::min(cvl, hcv);
+          id(vbms_cvl) = cvl;
+          id(vbms_dvl) = 16.0f * id(vbms_n_cell_uv).state;
+
+          // ---- staleness: packs are polled every 10 s, so ramp to 0 between 30 s (3 missed polls) and 60 s
+          float fresh[3]; bool any_dead = false; std::string alarm;
+          for (int p = 0; p < 3; p++) {
+            float age = hb[p] ? (now - hb[p]) / 1000.0f : 1e9f;
+            fresh[p] = std::clamp(1.0f - (age - 30.0f) / 30.0f, 0.0f, 1.0f);
+            if (fresh[p] <= 0.0f) { any_dead = true; alarm += std::string(nm[p]) + " stale; "; }
+          }
+
+          // ---- current share (EMA, only when |bank I| > 20 A); default = capacity share
+          float Isum = 0; bool Iok = true;
+          for (int p = 0; p < 3; p++) { if (std::isnan(I[p])) Iok = false; else Isum += I[p]; }
+          float fsum = 0; for (int p = 0; p < 3; p++) fsum += std::isnan(full[p]) ? 0 : full[p];
+          auto &shc = id(vbms_sh_chg); auto &shd = id(vbms_sh_dis);
+          bool caps_ok = !std::isnan(full[0]) && !std::isnan(full[1]) && !std::isnan(full[2]) && fsum > 0;
+          if (caps_ok) {
+            for (int p = 0; p < 3; p++) {                 // seed once, from capacity share
+              if (std::isnan(shc[p])) shc[p] = full[p] / fsum;
+              if (std::isnan(shd[p])) shd[p] = full[p] / fsum;
+            }
+          }
+          // learn only when the bank current has been steady for 10 s: the packs are polled at different
+          // moments, so a changing load would compare one pack's current with another instant's total
+          static float ihist[10] = {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN};
+          static int ih = 0;
+          float imin = NAN, imax = NAN;
+          ihist[ih] = Iok ? Isum : NAN; ih = (ih + 1) % 10;
+          bool steady = true;
+          for (float v : ihist) {
+            if (std::isnan(v)) { steady = false; break; }
+            imin = std::isnan(imin) ? v : std::min(imin, v); imax = std::isnan(imax) ? v : std::max(imax, v);
+          }
+          if (steady) steady = (imax - imin) < 0.10f * std::fabs(Isum);
+          if (caps_ok && Iok && steady && std::fabs(Isum) > 20.0f) {
+            auto &sh = (Isum > 0) ? shc : shd;
+            bool all_same_dir = true;
+            for (int p = 0; p < 3; p++) { float s = I[p] / Isum; if (s <= 0.02f || s >= 0.98f) all_same_dir = false; }
+            if (all_same_dir) {
+              float tot = 0;
+              for (int p = 0; p < 3; p++) { sh[p] = 0.98f * sh[p] + 0.02f * (I[p] / Isum); tot += sh[p]; }   // ~50 s time constant
+              for (int p = 0; p < 3; p++) sh[p] /= tot;   // keep the three shares summing to 1
+            }
+          }
+
+          // ---- pack protections / faults, per pack and per direction (v1.7)
+          //   EG4 protection text = ';'-separated eg4_bms labels. Charge-side and discharge-side labels block one
+          //   direction; temperature/MOSFET/unknown labels block both; "Low Capacity" is ignored (seen at SOC 100 %).
+          bool blk_c[3] = {false, false, false}, blk_d[3] = {false, false, false};
+          std::string prot_txt;
+          if (id(eg4_prot)->has_state()) {
+            std::string t = id(eg4_prot)->state, tok;
+            size_t a = 0;
+            while (a <= t.size()) {
+              size_t b = t.find(';', a); if (b == std::string::npos) b = t.size();
+              tok = t.substr(a, b - a); a = b + 1;
+              while (!tok.empty() && tok.front() == ' ') tok.erase(0, 1);
+              while (!tok.empty() && tok.back() == ' ') tok.pop_back();
+              if (tok.empty() || tok == "None" || tok == "Normal" || tok == "Low Capacity") continue;
+              if (tok == "Pack OV" || tok == "Cell OV" || tok == "Charge OC" || tok == "Charge OT" || tok == "Charge UT") blk_c[0] = true;
+              else if (tok == "Pack UV" || tok == "Cell UV" || tok == "Discharge OC" || tok == "Discharge OT" || tok == "Discharge UT") blk_d[0] = true;
+              else { blk_c[0] = true; blk_d[0] = true; }
+              prot_txt += "EG4 " + tok + "; ";
+            }
+          }
+          if (txt_alarm(id(eg4_err))) { blk_c[0] = blk_d[0] = true; prot_txt += "EG4 error " + id(eg4_err)->state + "; "; }
+          float he = val(id(hm_err));
+          if (!std::isnan(he) && he != 0) { blk_c[1] = blk_d[1] = true; prot_txt += "314Ah error code; "; }   // bits undecoded
+          if (txt_alarm(id(h1_prot)) || txt_alarm(id(h1_fault))) { blk_c[2] = blk_d[2] = true; prot_txt += "100Ah protection/fault; "; }
+          alarm += prot_txt;
+
+          // ---- per-pack limit / share -> bank limit; protecting packs are left out of that direction and the
+          //      remaining packs' shares renormalised (they carry its current). Keep the binding pack as the reason.
+          float ccl = id(vbms_n_inv_chg).state, dcl = id(vbms_n_inv_dis).state;
+          std::string cwhy = "inverter max", dwhy = "inverter max";
+          float sum_c = 0, sum_d = 0;
+          for (int p = 0; p < 3; p++) {
+            float sc = std::isnan(shc[p]) ? 1.0f / 3 : shc[p];   // not seeded yet (first seconds after boot)
+            float sd = std::isnan(shd[p]) ? 1.0f / 3 : shd[p];
+            if (!blk_c[p]) sum_c += sc;
+            if (!blk_d[p]) sum_d += sd;
+          }
+          if (sum_c <= 0) { ccl = 0; cwhy = "all packs block charge"; }
+          if (sum_d <= 0) { dcl = 0; dwhy = "all packs block discharge"; }
+          for (int p = 0; p < 3; p++) {
+            float sc = std::isnan(shc[p]) ? 1.0f / 3 : shc[p];
+            float sd = std::isnan(shd[p]) ? 1.0f / 3 : shd[p];
+            if (!blk_c[p] && sum_c > 0) {
+              float c = fresh[p] * ccl_p[p] / std::max(sc / sum_c, 0.05f);
+              if (c < ccl) { ccl = c; cwhy = std::string(nm[p]) + " limit/share"; }
+            }
+            if (!blk_d[p] && sum_d > 0) {
+              float d = fresh[p] * dcl_p[p] / std::max(sd / sum_d, 0.05f);
+              if (d < dcl) { dcl = d; dwhy = std::string(nm[p]) + " limit/share"; }
+            }
+          }
+          for (int p = 0; p < 3; p++) {
+            if (blk_c[p] && sum_c > 0 && cwhy == "inverter max") cwhy = std::string("inverter max (") + nm[p] + " out)";
+            if (blk_d[p] && sum_d > 0 && dwhy == "inverter max") dwhy = std::string("inverter max (") + nm[p] + " out)";
+          }
+
+          // ---- cell voltage tapers
+          float cmax = val(id(bank_cmax)), cmin = val(id(bank_cmin));
+          float ts = id(vbms_n_taper_start).state, te = id(vbms_n_taper_end).state, tf = id(vbms_n_taper_floor).state;
+          if (!std::isnan(cmax) && cmax >= ts) {
+            float t = (cmax >= te) ? 0.0f : tf + (ccl - tf) * (te - cmax) / std::max(te - ts, 0.01f);
+            if (t < ccl) { ccl = std::max(t, 0.0f); cwhy = "max cell taper"; }
+          }
+          float ds = id(vbms_n_dtaper_start).state, uv = id(vbms_n_cell_uv).state;
+          if (!std::isnan(cmin) && cmin <= ds) {
+            float t = (cmin <= uv) ? 0.0f : dcl * (cmin - uv) / std::max(ds - uv, 0.01f);
+            if (t < dcl) { dcl = std::max(t, 0.0f); dwhy = "min cell taper"; }
+          }
+
+          // ---- temperature (from the temperatures we can read)
+          float tmax = val(id(bank_tmax));
+          float tmin = NAN;
+          for (sensor::Sensor *s : std::initializer_list<sensor::Sensor *>{id(hm_t), id(h1_t1), id(h1_t2), id(h1_t3), id(h1_t4)}) {
+            float v = val(s); if (!std::isnan(v) && (std::isnan(tmin) || v < tmin)) tmin = v;
+          }
+          if (!std::isnan(tmin) && tmin < 0.0f)  { ccl = 0; cwhy = "cold (<0 C)"; }
+          if (!std::isnan(tmax) && tmax > 50.0f) { ccl = 0; cwhy = "hot (>50 C)"; }
+          if (!std::isnan(tmax) && tmax > 55.0f) { dcl = 0; dwhy = "hot (>55 C)"; }
+
+          if (any_dead) { ccl = 0; dcl = 0; cwhy = dwhy = "pack data stale"; }
+
+          // ---- rate limit: up <= 10 A/s, down immediately
+          ccl = std::max(0.0f, std::min(ccl, id(vbms_ccl) + 10.0f));
+          dcl = std::max(0.0f, std::min(dcl, id(vbms_dcl) + 10.0f));
+          id(vbms_ccl) = ccl; id(vbms_dcl) = dcl;
+          id(vbms_ccl_why) = cwhy; id(vbms_dcl_why) = dwhy;
+          id(vbms_alarm) = alarm.empty() ? "OK" : alarm;
+
+          // ---- SOC: follow the bank only while every pack is fresh; otherwise hold the last good value
+          id(vbms_ready) = hb[0] && hb[1] && hb[2];
+          bool all_fresh = fresh[0] >= 1.0f && fresh[1] >= 1.0f && fresh[2] >= 1.0f;
+          float bs;
+          if (${vbms_soc_use_314}) {
+            bs = val(id(bank_soc));                                   // all three packs, Ah-weighted
+          } else {
+            float er = val(id(eg4_rem)), ef = val(id(eg4_full)), hr = val(id(h1_rem)), hf = val(id(h1_full));
+            bs = (!std::isnan(er) && !std::isnan(ef) && !std::isnan(hr) && !std::isnan(hf) && ef + hf > 0)
+                     ? 100.0f * (er + hr) / (ef + hf) : NAN;          // EG4 + 100Ah, Ah-weighted
+          }
+          if (all_fresh && !std::isnan(bs)) id(vbms_soc) = bs;
+
+          // ---- request flags (0x35C style)
+          float soc = id(vbms_soc);
+          uint8_t f = 0;
+          if (ccl > 0) f |= 0x80;
+          if (dcl > 0) f |= 0x40;
+          if ((!std::isnan(soc) && soc < 5.0f) || (!std::isnan(cmin) && cmin < 2.95f)) f |= 0x20;
+          id(vbms_flags) = f;
+
+# ---------------------------------------------------------------- outputs (what we'd send), every 10 s
+sensor:
+  - platform: template
+    name: "VBMS CVL"
+    device_id: dev_vbms
+    unit_of_measurement: V
+    device_class: voltage
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: return id(vbms_cvl);
+  - platform: template
+    name: "VBMS CCL"
+    device_id: dev_vbms
+    unit_of_measurement: A
+    device_class: current
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: return id(vbms_ccl);
+  - platform: template
+    name: "VBMS DCL"
+    device_id: dev_vbms
+    unit_of_measurement: A
+    device_class: current
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: return id(vbms_dcl);
+  - platform: template
+    name: "VBMS DVL"
+    device_id: dev_vbms
+    unit_of_measurement: V
+    device_class: voltage
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: return id(vbms_dvl);
+  - platform: template
+    name: "VBMS SOC"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    device_class: battery
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: return id(vbms_soc);
+  - platform: template
+    name: "VBMS SOH"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 60s
+    lambda: return id(eg4_soh).state;    # only the EG4 reports SOH
+  - platform: template
+    name: "VBMS Share EG4 Dis"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: return 100.0f * id(vbms_sh_dis)[0];
+  - platform: template
+    name: "VBMS Share 314Ah Dis"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: return 100.0f * id(vbms_sh_dis)[1];
+  - platform: template
+    name: "VBMS Share 100Ah Dis"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: return 100.0f * id(vbms_sh_dis)[2];
+  - platform: template
+    name: "VBMS Share EG4 Chg"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: return 100.0f * id(vbms_sh_chg)[0];
+  - platform: template
+    name: "VBMS Share 314Ah Chg"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: return 100.0f * id(vbms_sh_chg)[1];
+  - platform: template
+    name: "VBMS Share 100Ah Chg"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: return 100.0f * id(vbms_sh_chg)[2];
+  - platform: uptime
+    name: "Uptime"
+    device_id: dev_vbms
+    update_interval: 60s
+
+debug:
+  update_interval: 600s
+
+text_sensor:
+  - platform: template
+    name: "VBMS CCL Reason"
+    device_id: dev_vbms
+    update_interval: 10s
+    lambda: return id(vbms_ccl_why);
+  - platform: template
+    name: "VBMS DCL Reason"
+    device_id: dev_vbms
+    update_interval: 10s
+    lambda: return id(vbms_dcl_why);
+  - platform: template
+    name: "VBMS Alarm"
+    device_id: dev_vbms
+    update_interval: 10s
+    lambda: return id(vbms_alarm);
+  - platform: template
+    name: "VBMS Flags"
+    device_id: dev_vbms
+    update_interval: 10s
+    lambda: |-
+      uint8_t f = id(vbms_flags); char b[48];
+      snprintf(b, sizeof(b), "chg %s, dis %s%s (raw %02X)", (f & 0x80) ? "on" : "off", (f & 0x40) ? "on" : "off",
+               (f & 0x20) ? ", FORCE CHARGE" : "", f);
+      return {b};
+  - platform: debug
+    reset_reason:
+      name: "Reset Reason"
+      device_id: dev_vbms

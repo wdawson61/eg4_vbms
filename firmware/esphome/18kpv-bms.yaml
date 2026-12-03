@@ -1,0 +1,931 @@
+# 18kPV battery monitor — XIAO ESP32-C6 (MAC 98:A3:16:8F:6B:3C)
+# ONE RS485 bus (auto-direction module A on D6/D7) shared by all three packs via the local uart_mux component.
+#   Module B (D8/D9) is free again (reserved for the 18kPV inverter).
+#   Sharing works because the 314Ah in GROWATT mode ignores Pylontech-style '~' frames (scan 2026-11-16: 0 replies),
+#   the 100Ah ignores Modbus, and the EG4 (Modbus 0x40) and 314Ah (Modbus 1) have different addresses.
+# EG4 PowerPro WallMount AW 280Ah -> Modbus RTU address 0x40 (RAR/esphome-eg4-bms), bus A, uart_mux channel 0
+# Humsienk 314Ah                  -> GROWATT mode (LCD: RS485_SET = GROWATT): Modbus RTU slave 1, fn 03, bus A,
+#   uart_mux channel 1, read with ESPHome's own modbus_controller. Map found by probe 2026-11-16:
+#   0x13 status, 0x14 error, 0x15 SOC %, 0x16 V (10 mV), 0x17 I (10 mA), 0x18 temp C, 0x19 max I (10 mA),
+#   0x1A/0x1B remaining/full (10 mAh), 0x1E cycles, 0x21 CV setpoint (10 mV), 0x22 warnings, 0x71-0x80 cells (mV).
+#   Why not PY mode: its 16-bit current field is mA mod 65536 (wraps every 65.5 A), and the 314Ah then answers
+#   EVERY ASCII address with RTN 90, so it can't share a bus with another Pylontech pack.
+#   pace_bms (100Ah) is a LOCAL patched copy (components/pace_bms, see LOCAL_PATCH.txt)
+# Humsienk 100Ah rack     -> Pylontech-style 0x20, ADS DIP 2 ON (ADS 2) -> bus address 3, uart_mux channel 2
+#   (ADS "address n" answers on the bus as n+1: DIP 1 -> 2.)
+# Reference: Battery Aggregate Monitor project, esphome/README.md
+
+substitutions:
+  node_name: "18kpv-bms"
+  friendly_name: "18kPV BMS"
+  log_level: "DEBUG"
+  bank_reserve_pct: "10"        # Time to Empty counts down to this bank SOC
+
+packages:
+  wifi: !include common/wifi_dhcp.yaml
+  device_base: !include common/device_base_esp32.yaml
+  vbms_can: !include packages/vbms-can-listen.yaml   # Virtual BMS stage: CAN listen-only (D4/D5). Comment out to remove.
+  vbms_can_decode: !include packages/vbms-can-decode.yaml   # Virtual BMS stage: decode EG4 CAN frames (listen-only). Comment out to remove.
+  vbms_core: !include packages/vbms-core.yaml   # Virtual BMS aggregation core (bank CVL/CCL/DCL/SOC/flags). Needed by vbms_can_tx.
+  vbms_can_tx: !include packages/vbms-can-tx.yaml   # Virtual BMS: TRANSMIT to the 18kPV (CAN NORMAL mode; "VBMS Transmit" switch keeps its state). Comment out to stop.
+
+esphome:
+  min_version: 2026.4.0
+  name_add_mac_suffix: false    # base package sets true; keep a fixed hostname
+  on_boot:
+    priority: 800               # before Wi-Fi starts
+    then:
+      - output.turn_off: rf_switch_enable   # GPIO3 LOW: enable XIAO C6 RF switch
+      - delay: 100ms
+      - output.turn_off: antenna_select     # GPIO14 LOW: built-in ceramic antenna (HIGH = external U.FL)
+  devices:
+    - id: dev_eg4
+      name: "EG4 280Ah"
+    - id: dev_hum
+      name: "Humsienk 314Ah"
+    - id: dev_hum100
+      name: "Humsienk 100Ah"
+    - id: dev_bank
+      name: "Combined Bank"
+
+esp32:
+  variant: esp32c6
+  framework:
+    type: esp-idf
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO                   # 2026-11-18: INFO for CAN debugging (was WARN). Never VERY_VERBOSE (stalls the loop, splits RS485 replies)
+  logs:                         # keep the chatty RS485 / sensor tags at WARN; CAN + VBMS diagnostics log at INFO
+    sensor: WARN
+    text_sensor: WARN
+    binary_sensor: WARN
+    uart: WARN
+    uart_mux: WARN
+    modbus: WARN
+    modbus_controller: WARN
+    modbus_controller.sensor: WARN
+    modbus_controller.text_sensor: WARN
+    modbus_controller.binary_sensor: WARN
+    eg4_bms: WARN
+    eg4_modbus: WARN
+    pace_bms_master: WARN
+    pace_bms_slave: WARN
+    pace_bms_base.sensor: WARN
+    pace_bms_base.textsensor: WARN
+
+web_server:
+  version: 3
+
+# Standalone operation: never reboot because HA or Wi-Fi is missing. The base package sets api reboot_timeout 5min
+# (ESPHome's wifi default is 15min); either would restart the ESP and, once it is the inverter's virtual BMS,
+# drop the BMS link. Overridden here only (common/device_base_esp32.yaml is shared by other devices).
+api:
+  reboot_timeout: 0s
+
+wifi:
+  reboot_timeout: 0s
+  # Wi-Fi power save OFF: 2026-11-20 interrupt-watchdog crash was inside the Wi-Fi PHY's own temperature
+  # read while entering modem sleep (pm_sleep -> esp_phy_disable -> phy_close_rf -> tsens_temp_read). No sleep, no crash path.
+  power_save_mode: none
+
+# XIAO ESP32-C6 RF switch: chip antenna
+output:
+  - platform: gpio
+    id: rf_switch_enable
+    pin: GPIO3
+  - platform: gpio
+    id: antenna_select
+    pin: GPIO14
+
+external_components:
+  - source:
+      type: local
+      path: components        # /config/esphome/components/{uart_mux,pace_bms}/
+    components: [uart_mux, pace_bms]
+  - source: github://RAR/esphome-eg4-bms@main
+    components: [eg4_bms, eg4_modbus]
+    refresh: 1d
+
+# ---------------------------------------------------------------- RS485 bus
+uart:
+  - id: uart_rs485              # D6 (TX) / D7 (RX) -> module A; EG4 + 314Ah + 100Ah on its A/B terminals
+    tx_pin: GPIO16
+    rx_pin: GPIO17
+    baud_rate: 9600
+    rx_buffer_size: 512
+    rx_full_threshold: 1        # hand every byte over at once: at 8, frame tails of <8 bytes arrived 200-600 ms late
+
+uart_mux:
+  id: rs485_mux
+  uart_id: uart_rs485
+  response_timeout: 600ms       # bus is released if the addressed pack stays silent this long
+  frame_gap: 100ms              # bus is released this long after the last reply byte (30 ms split replies, 2026-11-16)
+  channels:
+    - id: ch_eg4                # channel 0 = served first (EG4 driver gives up after 1000 ms)
+    - id: ch_pace               # Humsienk 314Ah (Modbus slave 1)
+    - id: ch_pace100            # Humsienk 100Ah (Pylontech address 3)
+
+# ---------------------------------------------------------------- EG4 (Modbus RTU)
+eg4_modbus:
+  id: modbus_eg4
+  uart_id: ch_eg4
+
+eg4_bms:
+  id: bms_eg4
+  eg4_modbus_id: modbus_eg4
+  address: 0x40                 # EG4 DIP all ON (ID 64) = BMS Tools monitoring map
+  update_interval: 10s
+
+# ---------------------------------------------------------------- Humsienk 314Ah (Growatt-mode Modbus)
+modbus:
+  - id: modbus_hum314
+    uart_id: ch_pace
+
+modbus_controller:
+  - id: mbc_hum314
+    modbus_id: modbus_hum314
+    address: 0x01
+    update_interval: 10s
+
+# ---------------------------------------------------------------- Humsienk 100Ah (Pylontech-style)
+pace_bms:
+  - id: bms_hum100
+    address: 3                  # 100Ah ADS 2 (switch 2 only) -> bus address 3
+    device_id: dev_hum100
+    uart_id: ch_pace100
+    update_interval: 10s
+    request_throttle: 50ms
+    response_timeout: 2000ms
+    protocol_commandset: 0x20   # 100Ah default protocol (PY/GosPow-style)
+    protocol_variant: "PYLON"
+
+
+
+
+
+
+# ---------------------------------------------------------------- Sensors
+sensor:
+  # ---- EG4
+  - platform: eg4_bms
+    eg4_bms_id: bms_eg4
+    total_voltage:
+      device_id: dev_eg4
+      name: "Voltage"
+      id: eg4_v
+    current:
+      device_id: dev_eg4
+      name: "Current"
+      id: eg4_i
+    power:
+      device_id: dev_eg4
+      name: "Power"
+    state_of_charge:
+      device_id: dev_eg4
+      name: "SOC"
+      id: eg4_soc
+    state_of_health:
+      device_id: dev_eg4
+      name: "SOH"
+      id: eg4_soh
+    remaining_capacity:
+      device_id: dev_eg4
+      name: "Remaining Capacity"
+      id: eg4_rem
+    full_capacity:
+      device_id: dev_eg4
+      name: "Full Capacity"
+      id: eg4_full
+    cycle_count:
+      device_id: dev_eg4
+      name: "Cycles"
+    min_cell_voltage:
+      device_id: dev_eg4
+      name: "Min Cell"
+      id: eg4_cmin
+    max_cell_voltage:
+      device_id: dev_eg4
+      name: "Max Cell"
+      id: eg4_cmax
+    delta_cell_voltage:
+      device_id: dev_eg4
+      name: "Cell Delta"
+    max_temperature:
+      device_id: dev_eg4
+      name: "Max Temperature"
+      id: eg4_tmax
+    pcb_temperature:
+      device_id: dev_eg4
+      name: "PCB Temperature"
+    cell_voltage_1: { name: "Cell 01", device_id: dev_eg4 }
+    cell_voltage_2: { name: "Cell 02", device_id: dev_eg4 }
+    cell_voltage_3: { name: "Cell 03", device_id: dev_eg4 }
+    cell_voltage_4: { name: "Cell 04", device_id: dev_eg4 }
+    cell_voltage_5: { name: "Cell 05", device_id: dev_eg4 }
+    cell_voltage_6: { name: "Cell 06", device_id: dev_eg4 }
+    cell_voltage_7: { name: "Cell 07", device_id: dev_eg4 }
+    cell_voltage_8: { name: "Cell 08", device_id: dev_eg4 }
+    cell_voltage_9: { name: "Cell 09", device_id: dev_eg4 }
+    cell_voltage_10: { name: "Cell 10", device_id: dev_eg4 }
+    cell_voltage_11: { name: "Cell 11", device_id: dev_eg4 }
+    cell_voltage_12: { name: "Cell 12", device_id: dev_eg4 }
+    cell_voltage_13: { name: "Cell 13", device_id: dev_eg4 }
+    cell_voltage_14: { name: "Cell 14", device_id: dev_eg4 }
+    cell_voltage_15: { name: "Cell 15", device_id: dev_eg4 }
+    cell_voltage_16: { name: "Cell 16", device_id: dev_eg4 }
+
+  # ---- Humsienk 314Ah (GROWATT mode, Modbus slave 1)
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Voltage"
+    id: hm_v
+    register_type: holding
+    address: 0x0016
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Current"
+    id: hm_i
+    register_type: holding
+    address: 0x0017
+    value_type: S_WORD
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
+    # two's complement, confirmed discharging 2026-11-16 (-6.92 A)
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "SOC"
+    register_type: holding
+    address: 0x0015
+    value_type: U_WORD
+    unit_of_measurement: "%"
+    device_class: battery
+    state_class: measurement
+    accuracy_decimals: 0
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Temperature"
+    id: hm_t
+    register_type: holding
+    address: 0x0018
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 0
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Remaining Capacity"
+    id: hm_rem
+    register_type: holding
+    address: 0x001A
+    value_type: U_WORD
+    unit_of_measurement: "Ah"
+    state_class: measurement
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Full Capacity"
+    id: hm_full
+    register_type: holding
+    address: 0x001B
+    value_type: U_WORD
+    unit_of_measurement: "Ah"
+    state_class: measurement
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cycles"
+    register_type: holding
+    address: 0x001E
+    value_type: U_WORD
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Current Limit"
+    id: hm_ilim
+    register_type: holding
+    address: 0x0019
+    value_type: U_WORD
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.01
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Charge Voltage Setpoint"
+    id: hm_cv
+    register_type: holding
+    address: 0x0021
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Status flags"
+    register_type: holding
+    address: 0x0013
+    value_type: U_WORD
+    accuracy_decimals: 0
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Error code"
+    id: hm_err
+    register_type: holding
+    address: 0x0014
+    value_type: U_WORD
+    accuracy_decimals: 0
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Warning code"
+    register_type: holding
+    address: 0x0022
+    value_type: U_WORD
+    accuracy_decimals: 0
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 01"
+    id: hm_c01
+    register_type: holding
+    address: 0x0071
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 02"
+    id: hm_c02
+    register_type: holding
+    address: 0x0072
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 03"
+    id: hm_c03
+    register_type: holding
+    address: 0x0073
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 04"
+    id: hm_c04
+    register_type: holding
+    address: 0x0074
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 05"
+    id: hm_c05
+    register_type: holding
+    address: 0x0075
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 06"
+    id: hm_c06
+    register_type: holding
+    address: 0x0076
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 07"
+    id: hm_c07
+    register_type: holding
+    address: 0x0077
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 08"
+    id: hm_c08
+    register_type: holding
+    address: 0x0078
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 09"
+    id: hm_c09
+    register_type: holding
+    address: 0x0079
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 10"
+    id: hm_c10
+    register_type: holding
+    address: 0x007A
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 11"
+    id: hm_c11
+    register_type: holding
+    address: 0x007B
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 12"
+    id: hm_c12
+    register_type: holding
+    address: 0x007C
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 13"
+    id: hm_c13
+    register_type: holding
+    address: 0x007D
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 14"
+    id: hm_c14
+    register_type: holding
+    address: 0x007E
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 15"
+    id: hm_c15
+    register_type: holding
+    address: 0x007F
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: modbus_controller
+    modbus_controller_id: mbc_hum314
+    device_id: dev_hum
+    name: "Cell 16"
+    id: hm_c16
+    register_type: holding
+    address: 0x0080
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    filters:
+      - multiply: 0.001
+  - platform: template
+    name: "Min Cell"
+    id: hm_cmin
+    device_id: dev_hum
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: 10s
+    lambda: |-
+      float m = NAN;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(hm_c01), id(hm_c02), id(hm_c03), id(hm_c04), id(hm_c05), id(hm_c06), id(hm_c07), id(hm_c08), id(hm_c09), id(hm_c10), id(hm_c11), id(hm_c12), id(hm_c13), id(hm_c14), id(hm_c15), id(hm_c16)})
+        if (x->has_state() && !std::isnan(x->state) && x->state > 0 && (std::isnan(m) || x->state < m)) m = x->state;
+      return m;
+  - platform: template
+    name: "Max Cell"
+    id: hm_cmax
+    device_id: dev_hum
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: 10s
+    lambda: |-
+      float m = NAN;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(hm_c01), id(hm_c02), id(hm_c03), id(hm_c04), id(hm_c05), id(hm_c06), id(hm_c07), id(hm_c08), id(hm_c09), id(hm_c10), id(hm_c11), id(hm_c12), id(hm_c13), id(hm_c14), id(hm_c15), id(hm_c16)})
+        if (x->has_state() && !std::isnan(x->state) && x->state > 0 && (std::isnan(m) || x->state > m)) m = x->state;
+      return m;
+  - platform: template
+    name: "Cell Delta"
+    device_id: dev_hum
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: 10s
+    lambda: 'return id(hm_cmax).state - id(hm_cmin).state;'
+  - platform: template
+    name: "Power"
+    device_id: dev_hum
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: 'return id(hm_v).state * id(hm_i).state;'
+
+  # ---- Humsienk 100Ah
+  - platform: pace_bms
+    pace_bms_id: bms_hum100
+    device_id: dev_hum100
+    total_voltage:
+      name: "Voltage"
+      id: h1_v
+    current:
+      name: "Current"
+      id: h1_i
+      filters:
+        # 100Ah also sends 1 mA units: raw 0xFCC2 = -0.83 A, 0xFBAA = -1.11 A, matching remaining capacity
+        # falling 29.99 -> 28.51 Ah over 82 min (~ -1.1 A). pace_bms assumes 10 mA.
+        - multiply: 0.1
+    power:                      # not sent by the BMS: pace_bms computes V x I, so same x0.1 as current
+      name: "Power"
+      filters:
+        - multiply: 0.1
+    state_of_charge:
+      name: "SOC"
+    # state_of_health: not sent in Pylontech mode
+    remaining_capacity:
+      name: "Remaining Capacity"
+      id: h1_rem
+    full_capacity:
+      name: "Full Capacity"
+      id: h1_full
+    cycle_count:
+      name: "Cycles"
+    min_cell_voltage:
+      name: "Min Cell"
+      id: h1_cmin
+    max_cell_voltage:
+      name: "Max Cell"
+      id: h1_cmax
+    max_cell_differential:
+      name: "Cell Delta"
+    temperature_01: { name: "Temperature 1", id: h1_t1 }
+    temperature_02: { name: "Temperature 2", id: h1_t2 }
+    temperature_03: { name: "Temperature 3", id: h1_t3 }
+    temperature_04: { name: "Temperature 4", id: h1_t4 }
+    temperature_05: { name: "Temperature 5" }
+    # temperature_06: pack reports only 5 temperatures
+
+  # ---- Bank aggregates (computed on the ESP; NaN-safe)
+  - platform: template
+    name: "Total Current"
+    id: bank_i
+    device_id: dev_bank
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      float s = 0; int n = 0;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(eg4_i), id(hm_i), id(h1_i)})
+        if (x->has_state() && !std::isnan(x->state)) { s += x->state; n++; }
+      return n ? s : NAN;
+
+  - platform: template
+    name: "Total Power"
+    id: bank_p
+    device_id: dev_bank
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      if (!id(eg4_v).has_state() || std::isnan(id(eg4_v).state)) return NAN;
+      float s = 0;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(eg4_i), id(hm_i), id(h1_i)})
+        if (x->has_state() && !std::isnan(x->state)) s += x->state;
+      return s * id(eg4_v).state;   // common DC bus voltage
+
+  - platform: template
+    name: "Remaining Capacity"
+    id: bank_rem
+    device_id: dev_bank
+    unit_of_measurement: "Ah"
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      float s = 0; int n = 0;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(eg4_rem), id(hm_rem), id(h1_rem)})
+        if (x->has_state() && !std::isnan(x->state)) { s += x->state; n++; }
+      return n == 3 ? s : NAN;      // only report when all packs are online
+
+  - platform: template
+    name: "Full Capacity"
+    id: bank_full
+    device_id: dev_bank
+    unit_of_measurement: "Ah"
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      float s = 0; int n = 0;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(eg4_full), id(hm_full), id(h1_full)})
+        if (x->has_state() && !std::isnan(x->state)) { s += x->state; n++; }
+      return n == 3 ? s : NAN;
+
+  - platform: template
+    name: "SOC"
+    device_id: dev_bank
+    id: bank_soc
+    unit_of_measurement: "%"
+    device_class: battery
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      // capacity-weighted: sum(remaining Ah) / sum(full Ah)
+      if (!id(bank_rem).has_state() || !id(bank_full).has_state()) return NAN;
+      float f = id(bank_full).state;
+      return (f > 0) ? 100.0f * id(bank_rem).state / f : NAN;
+
+  - platform: template
+    name: "Min Cell"
+    device_id: dev_bank
+    id: bank_cmin
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: 10s
+    lambda: |-
+      float m = NAN;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(eg4_cmin), id(hm_cmin), id(h1_cmin)})
+        if (x->has_state() && !std::isnan(x->state) && (std::isnan(m) || x->state < m)) m = x->state;
+      return m;
+
+  - platform: template
+    name: "Max Cell"
+    device_id: dev_bank
+    id: bank_cmax
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 3
+    update_interval: 10s
+    lambda: |-
+      float m = NAN;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(eg4_cmax), id(hm_cmax), id(h1_cmax)})
+        if (x->has_state() && !std::isnan(x->state) && (std::isnan(m) || x->state > m)) m = x->state;
+      return m;
+
+  - platform: template
+    name: "Max Temperature"
+    device_id: dev_bank
+    id: bank_tmax
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      float m = NAN;
+      for (sensor::Sensor *x : std::initializer_list<sensor::Sensor *>{id(eg4_tmax), id(hm_t),
+                      id(h1_t1), id(h1_t2), id(h1_t3), id(h1_t4)})
+        if (x->has_state() && !std::isnan(x->state) && (std::isnan(m) || x->state > m)) m = x->state;
+      return m;
+
+  # ---- Dashboard helpers (Ioniq-style display): + = charging, - = discharging
+  - platform: template
+    name: "Battery Power"
+    device_id: dev_bank
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: 'return id(bank_p).state;'
+
+  - platform: template          # ~30 s average: responsive guess-o-meter without jumping on every spike
+    id: bank_i_avg
+    internal: true
+    update_interval: 10s
+    lambda: 'return id(bank_i).state;'
+    filters:
+      - exponential_moving_average:
+          alpha: 0.3
+          send_every: 1
+
+  - platform: template
+    name: "Time to Empty"         # to ${bank_reserve_pct}% SOC, at the averaged discharge current
+    id: bank_tte
+    device_id: dev_bank
+    unit_of_measurement: "h"
+    device_class: duration
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      float i = id(bank_i_avg).state, rem = id(bank_rem).state, full = id(bank_full).state;
+      if (std::isnan(i) || std::isnan(rem) || std::isnan(full)) return NAN;
+      if (i > -0.5f) return 0.0f;     // not discharging (0, not unknown, so dashboard gauges never go non-numeric)
+      float usable = rem - full * ${bank_reserve_pct} / 100.0f;
+      return usable > 0 ? usable / -i : 0.0f;
+
+  - platform: template
+    name: "Time to Full"
+    id: bank_ttf
+    device_id: dev_bank
+    unit_of_measurement: "h"
+    device_class: duration
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      float i = id(bank_i_avg).state, rem = id(bank_rem).state, full = id(bank_full).state;
+      if (std::isnan(i) || std::isnan(rem) || std::isnan(full)) return NAN;
+      if (i < 0.5f) return 0.0f;      // not charging
+      return (full - rem) / i;
+
+  - platform: wifi_signal
+    name: "${node_name}-rssi"
+    update_interval: 60s
+
+binary_sensor:
+  - platform: eg4_bms
+    eg4_bms_id: bms_eg4
+    online_status:
+      device_id: dev_eg4
+      name: "Online"
+    heating:
+      device_id: dev_eg4
+      name: "Heating"
+
+text_sensor:
+  - platform: template
+    name: "Battery State"
+    device_id: dev_bank
+    update_interval: 10s
+    lambda: |-
+      float i = id(bank_i_avg).state;
+      if (std::isnan(i)) return {"Unknown"};
+      if (i > 0.5f) return {"Charging"};
+      if (i < -0.5f) return {"Discharging"};
+      return {"Idle"};
+
+  - platform: eg4_bms
+    eg4_bms_id: bms_eg4
+    status:
+      device_id: dev_eg4
+      name: "Status"
+    warnings:
+      device_id: dev_eg4
+      name: "Warnings"
+    protection:
+      device_id: dev_eg4
+      name: "Protection"
+      id: eg4_prot
+    error:
+      device_id: dev_eg4
+      name: "Errors"
+      id: eg4_err
+
+  - platform: pace_bms
+    pace_bms_id: bms_hum100
+    device_id: dev_hum100
+    hardware_version:
+      name: "Hardware Version"
+    serial_number:
+      name: "Serial Number"
+    system_status:
+      name: "Status"
+    warning_status:
+      name: "Warnings"
+    protection_status:
+      name: "Protection"
+      id: h1_prot
+    fault_status:
+      name: "Faults"
+      id: h1_fault
+    balancing_status:
+      name: "Balancing"

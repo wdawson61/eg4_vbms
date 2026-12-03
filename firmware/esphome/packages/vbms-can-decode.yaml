@@ -1,0 +1,160 @@
+# Package for 18kpv-bms.yaml — Virtual BMS, stage "CAN decode" (listen-only) v2, 2026-11-18 (+ raw dump of all IDs)
+# Include from 18kpv-bms.yaml under packages:  vbms_can_decode: !include packages/vbms-can-decode.yaml
+# Needs packages/vbms-can-listen.yaml v3 (stores the latest frame per ID in can_frames; device dev_vbms).
+# Keeps the latest frame of each Pylon-style LV CAN ID the EG4 sends (P01-EG4/LUX) and decodes the fields that
+# the published specs agree on. Little endian. Sources: "Low Voltage Battery System CANBUS Protocol V1.3" (Pylon)
+# and the Sunsynk battery compatibility doc v14.
+#   0x351  u16 CVL 0.1 V | s16 CCL 0.1 A | s16 DCL 0.1 A | s16 DVL 0.1 V (DVL only in Pylon V1.3)
+#   0x355  u16 SOC % | u16 SOH %
+#   0x356  s16 V (0.01 V per Pylon V1.3; Sunsynk doc says 0.1 V -> check vs inverter battery V) | s16 I 0.1 A | s16 T 0.1 C
+#   0x359  protection/alarm bytes 0-3, module count byte 4, "PN": bit positions not unambiguous in the docs -> raw hex
+#   0x35C  byte 0: bit7 charge enable, bit6 discharge enable (both docs agree); other bits raw
+#   0x35E  manufacturer name, ASCII
+# Values read NaN / empty until that ID has been received. Sensors refresh every 10 s (frames arrive ~1 s).
+
+interval:
+  - interval: 60s                     # full raw dump to the log once a minute (INFO, tag vbms_can)
+    then:
+      - lambda: |-
+          for (auto &kv : id(can_frames))
+            ESP_LOGI("vbms_can", "raw %03" PRIX32 ": %02X %02X %02X %02X %02X %02X %02X %02X", kv.first,
+                     kv.second[0], kv.second[1], kv.second[2], kv.second[3], kv.second[4], kv.second[5], kv.second[6], kv.second[7]);
+
+sensor:
+  # ---- 0x351 limits
+  - platform: template
+    name: "EG4 CAN CVL"
+    device_id: dev_vbms
+    unit_of_measurement: V
+    device_class: voltage
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x351); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (uint16_t)(f[0] | f[1] << 8) * 0.1f;
+  - platform: template
+    name: "EG4 CAN CCL"
+    device_id: dev_vbms
+    unit_of_measurement: A
+    device_class: current
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x351); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (int16_t)(f[2] | f[3] << 8) * 0.1f;
+  - platform: template
+    name: "EG4 CAN DCL"
+    device_id: dev_vbms
+    unit_of_measurement: A
+    device_class: current
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x351); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (int16_t)(f[4] | f[5] << 8) * 0.1f;
+  - platform: template
+    name: "EG4 CAN DVL"
+    device_id: dev_vbms
+    unit_of_measurement: V
+    device_class: voltage
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x351); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (int16_t)(f[6] | f[7] << 8) * 0.1f;
+  # ---- 0x355 SOC / SOH
+  - platform: template
+    name: "EG4 CAN SOC"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    device_class: battery
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x355); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (float)(uint16_t)(f[0] | f[1] << 8);
+  - platform: template
+    name: "EG4 CAN SOH"
+    device_id: dev_vbms
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x355); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (float)(uint16_t)(f[2] | f[3] << 8);
+  # ---- 0x356 V / I / T
+  - platform: template
+    name: "EG4 CAN Voltage"
+    device_id: dev_vbms
+    unit_of_measurement: V
+    device_class: voltage
+    accuracy_decimals: 2
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x356); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (int16_t)(f[0] | f[1] << 8) * 0.01f;   // Pylon V1.3 scaling; verify
+  - platform: template
+    name: "EG4 CAN Current"
+    device_id: dev_vbms
+    unit_of_measurement: A
+    device_class: current
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x356); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (int16_t)(f[2] | f[3] << 8) * 0.1f;
+  - platform: template
+    name: "EG4 CAN Temperature"
+    device_id: dev_vbms
+    unit_of_measurement: "°C"
+    device_class: temperature
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x356); if (it == id(can_frames).end()) return NAN;
+      auto &f = it->second; return (int16_t)(f[4] | f[5] << 8) * 0.1f;
+
+text_sensor:
+  - platform: template
+    name: "CAN Raw Frames"            # every ID seen: all 8 bytes, hex. HA state limit 255 chars -> stops before overflowing
+    device_id: dev_vbms
+    update_interval: 30s
+    lambda: |-
+      std::string s;
+      for (auto &kv : id(can_frames)) {
+        char b[40];
+        snprintf(b, sizeof(b), "%03" PRIX32 ":%02X%02X%02X%02X%02X%02X%02X%02X ", kv.first,
+                 kv.second[0], kv.second[1], kv.second[2], kv.second[3], kv.second[4], kv.second[5], kv.second[6], kv.second[7]);
+        if (s.size() + strlen(b) > 250) break;
+        s += b;
+      }
+      return {s};
+
+  - platform: template
+    name: "EG4 CAN 0x359 Raw"
+    device_id: dev_vbms
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x359); if (it == id(can_frames).end()) return {""};
+      auto &f = it->second; char b[40];
+      snprintf(b, sizeof(b), "%02X %02X %02X %02X | n=%u | %c%c", f[0], f[1], f[2], f[3], f[4],
+               (f[5] >= 32 && f[5] < 127) ? f[5] : '.', (f[6] >= 32 && f[6] < 127) ? f[6] : '.');
+      return {b};
+  - platform: template
+    name: "EG4 CAN 0x35C Flags"
+    device_id: dev_vbms
+    update_interval: 10s
+    lambda: |-
+      auto it = id(can_frames).find(0x35C); if (it == id(can_frames).end()) return {""};
+      auto &f = it->second; char b[48];
+      snprintf(b, sizeof(b), "chg %s, dis %s (raw %02X %02X)", (f[0] & 0x80) ? "on" : "off", (f[0] & 0x40) ? "on" : "off", f[0], f[1]);
+      return {b};
+  - platform: template
+    name: "EG4 CAN Manufacturer"
+    device_id: dev_vbms
+    update_interval: 60s
+    lambda: |-
+      auto it = id(can_frames).find(0x35E); if (it == id(can_frames).end()) return {""};
+      auto &f = it->second; std::string s;
+      for (auto c : f) { if (c == 0) break; s += (c >= 32 && c < 127) ? (char) c : '.'; }
+      return {s};

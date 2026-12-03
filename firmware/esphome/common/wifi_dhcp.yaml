@@ -1,0 +1,14 @@
+wifi:
+  networks:
+    - ssid: !secret wifi_ssid1
+      password: !secret wifi_pass1
+    - ssid: !secret wifi_ssid2
+      password: !secret wifi_pass1
+    - ssid: !secret wifi_ssid3
+      password: !secret wifi_pass2
+    - ssid: !secret wifi_ssid4
+      password: !secret wifi_pass1
+
+  ap:
+    ssid: "${node_name}_esp"
+    password: !secret wifi_pass1

@@ -1,0 +1,10 @@
+Vendored copy of https://github.com/nkinnan/esphome-pace-bms (main @ 49985c4, 2025-12-11)
+Local patch: pace_bms_protocol_v20.cpp no longer calls .value() on the empty detected_variant
+optional in ProcessReadAnalogInformationResponse / ProcessReadStatusInformationResponse
+(aborted the ESP on the first protocol 0x20 reply).
+
+Patch 2 (2026-11-15): ProcessReadAnalogInformationResponse_PYLON handles user-defined count 4
+(24-bit remaining/full capacity in mAh after the cycle count; 16-bit fields read 0xFFFF on packs > 65 Ah).
+
+Patch 3 (2026-11-15): PYLON analog decoder - pack voltage is mV (was *10, overflowed uint16: 53.13 V -> 6.912 V);
+SoC published as percent (was a 0..1 fraction). Verified on a real 314Ah frame: 53.13 V, 183.59/314.00 Ah, 58.5 %.

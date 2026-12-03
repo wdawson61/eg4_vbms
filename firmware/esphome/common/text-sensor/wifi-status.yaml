@@ -1,0 +1,11 @@
+- platform: wifi_info
+  ip_address:
+    name: $node_name-wifi-ip
+  ssid:
+    name: $node_name-wifi-ssid
+  bssid:
+    name: $node_name-wifi-bssid
+  mac_address:
+    name: $node_name-wifi-mac
+  scan_results:
+    name: $node_name-ssid-wifi-lastscan

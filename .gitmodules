@@ -1,0 +1,3 @@
+[submodule "hardware/libs"]
+	path = hardware/libs
+	url = git@github.com:wdawson61/kicad_lib2.git

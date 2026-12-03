@@ -1,0 +1,62 @@
+type: markdown
+content: |
+  {%- macro f(e) %}{{ states(e) | float(0) }}{% endmacro -%}
+  {%- macro kw(w) %}{{ ((w|float) / 1000) | round(2) }} kW{% endmacro -%}
+  {%- macro hm(h) %}{%- set m = ((h|float) * 60) | round(0) | int %}{{ (m // 60) }} h {{ '%02d' | format(m % 60) }} m{% endmacro -%}
+  {%- macro blocks(n, color) %}{% if n > 0 %}<font color="{{ color }}">{{ '█' * n }}</font>{% endif %}{% endmacro -%}
+  {%- macro minibar(p) %}{%- set n = (10 * p / 100) | round(0) | int %}{%- set c = '#e53935' if p < 20 else '#fb8c00' if p < 40 else '#43a047' %}<font color="{{ c }}">{{ '█' * n }}</font><font color="#424242">{{ '█' * (10 - n) }}</font>{% endmacro -%}
+  {%- macro gradbar(frac, cols) %}{%- set n = [[(24 * frac) | round(0) | int, 0] | max, 24] | min %}
+  {%- for i in range(24) %}<font color="{{ cols[i] if i < n else '#424242' }}">█</font>{%- endfor %}{%- endmacro -%}
+  {%- set W = 24 -%}
+  {%- set L    = f('sensor.consumption_power') | float -%}
+  {%- set pv   = f('sensor.pv_power_total') | float -%}
+  {%- set gin  = f('sensor.power_to_user_load') | float -%}
+  {%- set gout = f('sensor.power_to_grid') | float -%}
+  {%- set bp   = f('sensor.combined_bank_battery_power') | float -%}
+  {%- set bdis = [0, -bp] | max -%}
+  {%- set soc  = f('sensor.virtual_bms_vbms_soc') | float -%}   {#- SOC the inverter gets (EG4 + 100Ah basis) #}
+  {%- set rem  = f('sensor.combined_bank_remaining_capacity') | float -%}
+  {%- set full = f('sensor.combined_bank_full_capacity') | float -%}
+  {%- set tte  = f('sensor.combined_bank_time_to_empty') | float -%}
+  {%- set ttf  = f('sensor.combined_bank_time_to_full') | float -%}
+  {%- set src  = states('sensor.power_source') -%}
+  {%- set icon = 'mdi:solar-power-variant' if src.startswith('Solar') and '+' not in src
+            else 'mdi:transmission-tower' if src.startswith('Grid') and '+' not in src
+            else 'mdi:home-battery' if src.startswith('Battery')
+            else 'mdi:sleep' if src.startswith('Idle')
+            else 'mdi:home-lightning-bolt' -%}
+  {#- who is feeding the house, from the sources themselves (not house minus the others, which pins every
+      timing mismatch between the 2-min cloud data and the 10 s battery data on solar):
+      solar = PV left after charging the bank and exporting; battery = bank discharge; grid = import #}
+  {%- set s = [pv - [bp, 0] | max - gout, 0] | max -%}
+  {%- set b = bdis -%}
+  {%- set g = gin -%}
+  {%- set T = s + b + g -%}
+  {%- set ns = (W * s / T) | round(0) | int if T > 0 else 0 -%}
+  {%- set nb = (W * b / T) | round(0) | int if T > 0 else 0 -%}
+  {%- set ng = [W - ns - nb, 0] | max if T > 0 else 0 -%}
+  {%- set nsoc = (W * soc / 100) | round(0) | int -%}
+  {%- set vs   = states('sensor.ac_voltage') -%}
+  {%- set gv   = vs | float(-1) -%}
+  {%- set gmode = 'importing' if gin > 150 else 'exporting' if gout > 50 else 'standby' -%}
+  {%- if gv < 0 %}{% set gridtxt = '<font color="#fb8c00">**? no grid data**</font>' %}
+  {%- elif gv < 200 %}{% set gridtxt = '<font color="#e53935">**⚠ GRID DOWN · ' ~ (gv | round(0) | int) ~ ' V**</font>' %}
+  {%- else %}{% set gridtxt = '<font color="#43a047">' ~ (gv | round(0) | int) ~ ' V</font> · ' ~ gmode %}{% endif -%}
+  {%- set socc = '#e53935' if soc < 20 else '#fb8c00' if soc < 40 else '#43a047' -%}
+  **House supplied by**<br>
+  {{ blocks(ns, '#f9a825') }}{{ blocks(nb, '#1e88e5') }}{{ blocks(ng, '#8e24aa') }}<br>
+  <font color="#f9a825">■</font> Solar {{ (100 * s / T) | round(0) | int if T > 0 else 0 }}% &nbsp; <font color="#1e88e5">■</font> Battery {{ (100 * b / T) | round(0) | int if T > 0 else 0 }}% &nbsp; <font color="#8e24aa">■</font> Grid {{ (100 * g / T) | round(0) | int if T > 0 else 0 }}%
+
+  **Bank {{ soc | round(1) }}%** · ≈{{ (soc / 100 * full) | round(0) | int }} / {{ full | round(0) | int }} Ah (as sent to inverter)<br>
+  {{ blocks(nsoc, socc) }}<font color="#424242">{{ '█' * (W - nsoc) }}</font>
+
+  | Pack | SOC | Current | Cells |
+  |:--|:--|--:|--:|
+  | EG4 280Ah | {{ minibar(f('sensor.eg4_280ah_soc') | float) }} {{ (f('sensor.eg4_280ah_soc') | float) | round(0) | int }}% | {{ (f('sensor.eg4_280ah_current') | float) | round(1) }} A | Δ {{ (f('sensor.eg4_280ah_cell_delta') | float * 1000) | round(0) | int }} mV |
+  | Humsienk 314Ah | {{ minibar(f('sensor.humsienk_314ah_soc') | float) }} {{ (f('sensor.humsienk_314ah_soc') | float) | round(0) | int }}% | {{ (f('sensor.humsienk_314ah_current') | float) | round(1) }} A | Δ {{ (f('sensor.humsienk_314ah_cell_delta') | float * 1000) | round(0) | int }} mV |
+  | Humsienk 100Ah | {{ minibar(f('sensor.combined_bank_eg4_314ah_soc') | float) }} {{ (f('sensor.combined_bank_eg4_314ah_soc') | float) | round(0) | int }}% | {{ (f('sensor.humsienk_100ah_current') | float) | round(1) }} A | Δ {{ (f('sensor.humsienk_100ah_cell_delta') | float * 1000) | round(0) | int }} mV |
+
+  🧪 Cells {{ (f('sensor.combined_bank_min_cell') | float * 1000) | round(0) | int }}–{{ (f('sensor.combined_bank_max_cell') | float * 1000) | round(0) | int }} mV · 🌡️ max {{ (f('sensor.combined_bank_eg4_314ah_max_temperature') | float) | round(1) }} {{ state_attr('sensor.combined_bank_eg4_314ah_max_temperature', 'unit_of_measurement') or '' }}
+
+  **Today** ☀️ {{ states('sensor.solar_generation_today') }} kWh · ⚡ in {{ states('sensor.imported_from_grid_today') }} / out {{ states('sensor.exported_to_grid_today') }} kWh · 🏠 {{ states('sensor.energy_consumption_today') }} kWh ·
+  {%- set ct = f('sensor.energy_consumption_today') | float %} **self-powered {{ (100 * (1 - f('sensor.imported_from_grid_today') | float / ct)) | round(0) | int if ct > 0 else 0 }}%**

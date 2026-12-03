@@ -1,0 +1,110 @@
+# Package for 18kpv-bms.yaml — Virtual BMS, stage "CAN TRANSMIT" v1.1 (2026-11-29: switch survives reboots). Live since 2026-11-26.
+# To enable:  under packages: in 18kpv-bms.yaml add   vbms_can_tx: !include packages/vbms-can-tx.yaml
+# Needs: vbms-can-listen.yaml v4 (canbus can_inv, dev_vbms, can_rx_count), vbms-core.yaml v1.6 (vbms_* values).
+#
+# What it does
+#   - Switches the CAN controller from LISTENONLY to NORMAL (substitution below). In NORMAL mode the ESP also
+#     ACKs frames on the bus. It is then an end node: the CAN board needs 120 ohm across CANH/CANL.
+#   - While the "VBMS Transmit" switch is ON and all three packs have reported since boot, sends once a second
+#     the frame set the EG4 sent to the 18kPV under Lithium Brand 0 (captured 2026-11-18, vbms-test-log.md):
+#       0x351  CVL 0.1 V u16 | CCL 0.1 A s16 | DCL 0.1 A s16 | DVL 0.1 V s16
+#       0x355  SOC % u16 | SOH % u16 | 0 0 0 0
+#       0x356  V 0.01 V s16 | I 0.1 A s16 (negative = discharge, as the EG4 sent) | T 0.1 C s16 (bank max) | 0 0
+#       0x359  00 00 00 00 | module count 1 | 0 0 0      (EG4 sent n=1 and no "PN"; protections act via CCL/DCL = 0)
+#       0x35C  flags (bit7 chg en, bit6 dis en, bit5 force chg) | 00 | E9 | 0 0 0 0 0   (0xE9 copied from the EG4, meaning unknown)
+#       0x35E  "EG4-LL" 00 00
+#     Little endian. Bytes the capture did not show are sent as 0.
+#   - "VBMS Transmit" keeps its last state across reboots (default ON), so a reset or OTA does not leave the
+#     inverter without its BMS. Turn it off by hand to stop transmitting.
+#   - Nothing is sent before all three packs have been read once since boot (vbms_ready); core limits ramp
+#     up from 0 at 10 A/s and are 0 while any pack is stale.
+#   - "Inverter Heard (s)" = seconds since the last frame received (with the EG4 off the bus, only the 18kPV
+#     transmits, e.g. its 0x305 keep-alive). Rising without bound in Lithium mode = the inverter is not talking.
+
+substitutions:
+  vbms_can_mode: NORMAL
+
+switch:
+  - platform: template
+    name: "VBMS Transmit"
+    id: vbms_tx_on
+    device_id: dev_vbms
+    icon: mdi:transmission-tower-export
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON   # v1.1: survives reboots (was ALWAYS_OFF during proving)
+
+globals:
+  - { id: vbms_tx_count, type: uint32_t, initial_value: '0' }
+  - { id: vbms_rx_seen_ms, type: uint32_t, initial_value: '0' }
+  - { id: vbms_rx_last_count, type: uint32_t, initial_value: '0' }
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          // track when we last heard any frame (the inverter, once the EG4 is off the bus)
+          if (id(can_rx_count) != id(vbms_rx_last_count)) { id(vbms_rx_last_count) = id(can_rx_count); id(vbms_rx_seen_ms) = millis(); }
+      - if:
+          condition:
+            lambda: 'return id(vbms_tx_on).state && id(vbms_ready) && !std::isnan(id(vbms_cvl)) && !std::isnan(id(vbms_soc));'
+          then:
+            - canbus.send:
+                canbus_id: can_inv
+                can_id: 0x351
+                data: !lambda |-
+                  auto u16 = [](float v) { int32_t x = lroundf(v); return (uint16_t) std::clamp<int32_t>(x, -32768, 65535); };
+                  uint16_t cvl = u16(id(vbms_cvl) * 10), ccl = u16(id(vbms_ccl) * 10), dcl = u16(id(vbms_dcl) * 10), dvl = u16(id(vbms_dvl) * 10);
+                  return std::vector<uint8_t>{(uint8_t) cvl, (uint8_t)(cvl >> 8), (uint8_t) ccl, (uint8_t)(ccl >> 8),
+                                              (uint8_t) dcl, (uint8_t)(dcl >> 8), (uint8_t) dvl, (uint8_t)(dvl >> 8)};
+            - canbus.send:
+                canbus_id: can_inv
+                can_id: 0x355
+                data: !lambda |-
+                  uint16_t soc = (uint16_t) std::clamp<long>(lroundf(id(vbms_soc)), 0, 100);
+                  float sh = id(eg4_soh).state;
+                  uint16_t soh = std::isnan(sh) ? 100 : (uint16_t) std::clamp<long>(lroundf(sh), 0, 100);
+                  return std::vector<uint8_t>{(uint8_t) soc, (uint8_t)(soc >> 8), (uint8_t) soh, (uint8_t)(soh >> 8), 0, 0, 0, 0};
+            - canbus.send:
+                canbus_id: can_inv
+                can_id: 0x356
+                data: !lambda |-
+                  float vs = 0; int n = 0;
+                  for (sensor::Sensor *s : std::initializer_list<sensor::Sensor *>{id(eg4_v), id(hm_v), id(h1_v)})
+                    if (s->has_state() && !std::isnan(s->state)) { vs += s->state; n++; }
+                  float v = n ? vs / n : 0;
+                  float i = id(bank_i).has_state() && !std::isnan(id(bank_i).state) ? id(bank_i).state : 0;
+                  float t = id(bank_tmax).has_state() && !std::isnan(id(bank_tmax).state) ? id(bank_tmax).state : 25;
+                  int16_t vv = (int16_t) lroundf(v * 100), ii = (int16_t) lroundf(i * 10), tt = (int16_t) lroundf(t * 10);
+                  return std::vector<uint8_t>{(uint8_t) vv, (uint8_t)((uint16_t) vv >> 8), (uint8_t) ii, (uint8_t)((uint16_t) ii >> 8),
+                                              (uint8_t) tt, (uint8_t)((uint16_t) tt >> 8), 0, 0};
+            - canbus.send:
+                canbus_id: can_inv
+                can_id: 0x359
+                data: [0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00]
+            - canbus.send:
+                canbus_id: can_inv
+                can_id: 0x35C
+                data: !lambda 'return std::vector<uint8_t>{id(vbms_flags), 0x00, 0xE9, 0, 0, 0, 0, 0};'
+            - canbus.send:
+                canbus_id: can_inv
+                can_id: 0x35E
+                data: [0x45, 0x47, 0x34, 0x2D, 0x4C, 0x4C, 0x00, 0x00]   # "EG4-LL"
+            - lambda: 'id(vbms_tx_count)++;'
+
+sensor:
+  - platform: template
+    name: "VBMS Frame Sets Sent"
+    device_id: dev_vbms
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 10s
+    lambda: return (float) id(vbms_tx_count);
+  - platform: template
+    name: "Inverter Heard (s)"
+    device_id: dev_vbms
+    unit_of_measurement: s
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      if (!id(vbms_rx_seen_ms)) return NAN;
+      return (millis() - id(vbms_rx_seen_ms)) / 1000.0f;

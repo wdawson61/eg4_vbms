@@ -1,0 +1,126 @@
+# Package for 18kpv-bms.yaml — Virtual BMS, stage "CAN listen-only" (2026-11-18, v3: + latest frame per CAN ID in can_frames, read by vbms-can-decode.yaml;
+#   v4 2026-11-26: CAN mode from substitution vbms_can_mode — LISTENONLY here; packages/vbms-can-tx.yaml sets NORMAL)
+# Include from 18kpv-bms.yaml under packages:  vbms_can: !include packages/vbms-can-listen.yaml
+# Comment that line out to remove the feature. Lives in packages/ so the ESPHome dashboard doesn't list it as a device.
+#   CAN on D4/GPIO22 (TX) / D5/GPIO23 (RX) -> Waveshare SN65HVD230 board -> 18kPV BAT/COM pins 4 (CAN-H) / 5 (CAN-L)
+#   mode LISTENONLY: the TWAI controller never transmits and never ACKs; nothing reaches the inverter. 500 kbit/s.
+#   Silence while the inverter is in lead-acid mode is NOT a wiring verdict.
+
+
+substitutions:
+  vbms_can_mode: LISTENONLY
+
+esphome:
+  devices:
+    - id: dev_vbms
+      name: "Virtual BMS"
+
+# ---------------------------------------------------------------- CAN to the 18kPV (LISTEN ONLY)
+globals:
+  - id: can_rx_count
+    type: uint32_t
+    initial_value: '0'
+  - id: can_last_frame
+    type: std::string
+    initial_value: '""'
+  - id: can_ids_seen
+    type: std::string
+    initial_value: '""'
+  - id: can_frames              # latest 8 data bytes per CAN ID (max 32 IDs); read by packages/vbms-can-decode.yaml
+    type: std::map<uint32_t, std::array<uint8_t, 8>>
+
+canbus:
+  - platform: esp32_can
+    id: can_inv
+    tx_pin: GPIO22              # D4 -> board "CAN TX"
+    rx_pin: GPIO23              # D5 <- board "CAN RX"
+    can_id: 0x7FF               # required by the schema (default TX id); unused: LISTENONLY never transmits
+    bit_rate: 500KBPS
+    mode: ${vbms_can_mode}         # LISTENONLY unless packages/vbms-can-tx.yaml is included (sets NORMAL)
+    on_frame:
+      - can_id: 0               # mask 0 = every standard-ID frame
+        can_id_mask: 0
+        then:
+          - lambda: &can_log |-
+              id(can_rx_count)++;
+              char buf[64];
+              int n = snprintf(buf, sizeof(buf), "%03" PRIX32 ":", can_id);
+              for (auto b : x) n += snprintf(buf + n, sizeof(buf) - n, " %02X", b);
+              id(can_last_frame) = buf;
+              char idb[12];
+              snprintf(idb, sizeof(idb), "%" PRIX32, can_id);
+              std::string tag = std::string(" ") + idb + " ";
+              std::string &s = id(can_ids_seen);
+              if (s.find(tag) == std::string::npos && s.size() < 200) s += tag;
+              auto &fm = id(can_frames);
+              if (fm.size() < 32 || fm.count(can_id)) { auto &a = fm[can_id]; a.fill(0); for (size_t i = 0; i < x.size() && i < 8; i++) a[i] = x[i]; }
+              if (id(can_rx_count) <= 20) ESP_LOGI("vbms_can", "RX #%" PRIu32 " %s", id(can_rx_count), buf);
+      - can_id: 0               # every extended-ID frame
+        can_id_mask: 0
+        use_extended_id: true
+        then:
+          - lambda: *can_log
+
+
+# ---- TWAI controller diagnostics (v2). Uses the legacy (controller 0) status call; esp32_can installs controller 0.
+#   state: 0 STOPPED, 1 RUNNING, 2 BUS_OFF, 3 RECOVERING (-1 = status call failed)
+#   bus errors rising with 0 frames  -> edges arrive at RX but don't decode: bit rate / polarity / signal quality
+#   everything stays 0 with 0 frames -> no edges at the RX pin: silent bus, transceiver, or RX wiring
+interval:
+  - interval: 10s
+    then:
+      - lambda: |-
+          twai_status_info_t st;
+          esp_err_t e = twai_get_status_info(&st);
+          if (e != ESP_OK) { ESP_LOGW("vbms_can", "twai_get_status_info failed: %s", esp_err_to_name(e)); return; }
+          ESP_LOGI("vbms_can", "state=%d rx_frames=%" PRIu32 " rx_err_cnt=%" PRIu32 " bus_errors=%" PRIu32 " rx_missed=%" PRIu32 " rx_overrun=%" PRIu32 " queued=%" PRIu32,
+                   (int) st.state, id(can_rx_count), st.rx_error_counter, st.bus_error_count, st.rx_missed_count, st.rx_overrun_count, st.msgs_to_rx);
+
+sensor:
+  - platform: template
+    name: "CAN Frames Received"
+    device_id: dev_vbms
+    accuracy_decimals: 0
+    state_class: total_increasing
+    update_interval: 10s
+    lambda: return (float) id(can_rx_count);
+
+  - platform: template
+    name: "CAN Controller State"
+    device_id: dev_vbms
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      twai_status_info_t st;
+      if (twai_get_status_info(&st) != ESP_OK) return -1.0f;
+      return (float) st.state;
+  - platform: template
+    name: "CAN Bus Errors"
+    device_id: dev_vbms
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      twai_status_info_t st;
+      if (twai_get_status_info(&st) != ESP_OK) return NAN;
+      return (float) st.bus_error_count;
+  - platform: template
+    name: "CAN RX Error Counter"
+    device_id: dev_vbms
+    accuracy_decimals: 0
+    update_interval: 10s
+    lambda: |-
+      twai_status_info_t st;
+      if (twai_get_status_info(&st) != ESP_OK) return NAN;
+      return (float) st.rx_error_counter;
+
+text_sensor:
+  - platform: template
+    name: "CAN Last Frame"
+    device_id: dev_vbms
+    update_interval: 10s
+    lambda: return id(can_last_frame);
+  - platform: template
+    name: "CAN IDs Seen"
+    device_id: dev_vbms
+    update_interval: 10s
+    lambda: return id(can_ids_seen);

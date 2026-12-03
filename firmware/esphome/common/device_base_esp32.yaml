@@ -1,0 +1,36 @@
+# In device_base.yaml
+esphome:
+  name: ${node_name}
+  build_path: ./build/${node_name}
+  friendly_name: ${friendly_name}
+  min_version: 2024.6.0
+  name_add_mac_suffix: true
+
+# Enable logging
+logger:
+  level: ${log_level}
+
+api:
+  encryption:
+    key: !secret encryption_key
+  reboot_timeout: 5min
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+captive_portal:
+web_server:
+
+text_sensor:
+  - <<: !include ./text-sensor/wifi-status.yaml
+
+##
+binary_sensor:
+  - platform: status
+    name: "${friendly_name} Status"
+
+switch:
+  - platform: restart
+    name: "${node_name}-reboot"
+#   id: $node_name}_reboot

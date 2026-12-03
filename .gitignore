@@ -1,0 +1,15 @@
+# ESPHome
+secrets.yaml
+.esphome/
+__pycache__/
+*.pyc
+# KiCad
+*-backups/
+fp-info-cache
+*.lck
+*.kicad_sch_old
+*.kicad_pcb.bak
+_autosave-*
+*.kicad_prl
+# macOS
+.DS_Store
