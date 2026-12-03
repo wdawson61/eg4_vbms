@@ -2812,20 +2812,12 @@
 		(uuid "1435eaea-d16e-48e3-929e-0415670d30d0")
 	)
 	(no_connect
-		(at 161.29 109.22)
-		(uuid "26fca0c3-b8b1-4a37-a3e6-a8c7f53feda6")
-	)
-	(no_connect
 		(at 158.75 114.3)
 		(uuid "41be55b7-ed7f-4316-8d7a-6c601b632f0f")
 	)
 	(no_connect
 		(at 158.75 124.46)
 		(uuid "720387dd-cdf5-47e0-a52a-21f0f5101ba1")
-	)
-	(no_connect
-		(at 113.03 101.6)
-		(uuid "7ff0ebe0-5344-4c93-b752-e659e45dd3e3")
 	)
 	(no_connect
 		(at 215.9 116.84)
@@ -11161,5 +11153,37 @@
 				)
 			)
 		)
+	)
+	(hierarchical_label "LED_DIN"
+		(shape output)
+		(at 161.29 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f9566fa3-cb71-4dcd-8e5a-37eecafe5125")
+	)
+	(wire
+		(pts
+			(xy 113.03 101.6) (xy 101.6 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "203cc4c8-0e78-423d-9a25-a20951625c6e")
+	)
+	(hierarchical_label "BTN"
+		(shape input)
+		(at 101.6 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "56a3a016-acdf-46a2-9e26-a62abeb2dd83")
 	)
 )

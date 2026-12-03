@@ -9300,6 +9300,26 @@
 				(justify left)
 			)
 		)
+		(pin "LED_DIN" output
+			(at 203.2 76.2 270)
+			(uuid "5d8f46dd-4170-44a3-854c-959df532c59e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BTN" input
+			(at 205.74 76.2 270)
+			(uuid "c46d85ad-ff1d-4a85-a66b-5ec6d59e83da")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7"
@@ -9459,6 +9479,88 @@
 				)
 			)
 		)
+	)
+	(sheet
+		(at 200.66 88.9)
+		(size 20.32 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "2652615c-8e48-42ec-9d68-d32b825593e1")
+		(property "Sheetname" "status"
+			(at 200.66 99.6446 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(property "Sheetfile" "status.kicad_sch"
+			(at 200.66 101.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "LED_DIN" input
+			(at 203.2 88.9 90)
+			(uuid "91e330e4-eb5c-4111-bd14-281f57f67b70")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BTN" output
+			(at 205.74 88.9 90)
+			(uuid "fd798b10-600b-4017-aeba-4db411021e87")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "Sattelite"
+				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7"
+					(page "7")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 203.2 76.2) (xy 203.2 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13594ba7-1714-48cc-a050-4193e9f20f90")
+	)
+	(wire
+		(pts
+			(xy 205.74 76.2) (xy 205.74 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db995a02-e048-441c-ae33-1344422a9bf9")
 	)
 	(sheet_instances
 		(path "/"
