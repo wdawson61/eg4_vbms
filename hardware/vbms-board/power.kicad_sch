@@ -1374,24 +1374,158 @@
 			)
 			(embedded_fonts no)
 		)
-	)
+			(symbol "symbol:AP2114H-3.3"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -5.08 4.445 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AP2114H-3.3"
+				(at 0 4.445 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2114.pdf"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "1A low-dropout 3.3V regulator, SOT-223 (H: 1=GND 2=VOUT/tab 3=VIN), 6V max in"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C150716"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AP2114H-3.3_0_1"
+				(rectangle
+					(start -5.08 2.54)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "AP2114H-3.3_1_1"
+				(pin power_in line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+)
 	(junction
 		(at 162.56 63.5)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0f36a8d3-154f-4d21-80b2-d8a6e9f94651")
-	)
-	(junction
-		(at 143.51 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1bd7a31f-eb5a-49e3-acde-fdc76059d105")
-	)
-	(junction
-		(at 157.48 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "20b68a2d-ba4f-4e15-b3ea-1d7108ecaa03")
 	)
 	(junction
 		(at 177.8 63.5)
@@ -1404,12 +1538,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3e6536f2-cb6d-46c4-8e8a-fe26191e914c")
-	)
-	(junction
-		(at 63.5 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "54d7db0b-a254-4d5c-9671-b520cb33a042")
 	)
 	(junction
 		(at 55.88 63.5)
@@ -1466,12 +1594,6 @@
 		(uuid "94ec9e66-3303-40ac-b4c1-5a16cce046e2")
 	)
 	(junction
-		(at 104.14 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "96381522-474e-4a2d-a61d-7f1ba90b9055")
-	)
-	(junction
 		(at 50.8 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1488,22 +1610,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d12c97ec-7788-47fa-9e81-534542d5e71d")
-	)
-	(junction
-		(at 63.5 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e97b10f2-a0cb-4edd-b48d-3aa7ca6fd3ca")
-	)
-	(wire
-		(pts
-			(xy 154.94 63.5) (xy 157.48 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "085fb84b-958b-4417-a781-572f65c2fa59")
 	)
 	(wire
 		(pts
@@ -1534,16 +1640,6 @@
 			(type default)
 		)
 		(uuid "0c941623-0bd1-485a-aa02-52240e542b2e")
-	)
-	(wire
-		(pts
-			(xy 104.14 63.5) (xy 109.22 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "129a8298-c43c-407c-ad88-ea0694c367d4")
 	)
 	(wire
 		(pts
@@ -1597,16 +1693,6 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 85.09) (xy 63.5 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33bdea73-5bae-4081-852e-c31dc37869d9")
-	)
-	(wire
-		(pts
 			(xy 162.56 85.09) (xy 162.56 99.06)
 		)
 		(stroke
@@ -1657,16 +1743,6 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 63.5) (xy 147.32 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5abbac94-881b-4fe0-8804-56adad9f5802")
-	)
-	(wire
-		(pts
 			(xy 63.5 63.5) (xy 73.66 63.5)
 		)
 		(stroke
@@ -1694,16 +1770,6 @@
 			(type default)
 		)
 		(uuid "716bb250-a765-4813-bb64-ddc08a6fb332")
-	)
-	(wire
-		(pts
-			(xy 63.5 63.5) (xy 63.5 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b7d38d7-bf1e-490a-8fc0-060735437f02")
 	)
 	(wire
 		(pts
@@ -1767,16 +1833,6 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 66.04) (xy 135.89 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93ed1e72-57a8-477b-b384-76f90b9979d5")
-	)
-	(wire
-		(pts
 			(xy 50.8 99.06) (xy 63.5 99.06)
 		)
 		(stroke
@@ -1784,16 +1840,6 @@
 			(type default)
 		)
 		(uuid "9a4c22e3-28ad-4215-9824-96ed7809b6e6")
-	)
-	(wire
-		(pts
-			(xy 157.48 73.66) (xy 157.48 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9bf94b7f-81ad-4285-8590-b0d518be09b3")
 	)
 	(wire
 		(pts
@@ -1817,26 +1863,6 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 68.58) (xy 130.81 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b448628e-fa32-424e-8b22-c14145a9964e")
-	)
-	(wire
-		(pts
-			(xy 157.48 63.5) (xy 162.56 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b9c5a300-b6a2-42c4-855b-89a196504454")
-	)
-	(wire
-		(pts
 			(xy 172.72 85.09) (xy 172.72 99.06)
 		)
 		(stroke
@@ -1844,16 +1870,6 @@
 			(type default)
 		)
 		(uuid "ba67c5dd-91ec-4b74-96f5-ca031e97c019")
-	)
-	(wire
-		(pts
-			(xy 130.81 73.66) (xy 157.48 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cb45c3ce-c9b3-48e1-9660-fc766f956538")
 	)
 	(wire
 		(pts
@@ -1867,16 +1883,6 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 73.66) (xy 119.38 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce0fc79a-0352-4700-8fd9-355b12ccd9b6")
-	)
-	(wire
-		(pts
 			(xy 25.4 76.2) (xy 41.91 76.2)
 		)
 		(stroke
@@ -1884,36 +1890,6 @@
 			(type default)
 		)
 		(uuid "d171951c-6f95-4efa-8c03-12254d4086b8")
-	)
-	(wire
-		(pts
-			(xy 129.54 68.58) (xy 130.81 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d1cfd6db-21de-4059-b3bb-5f5294d229e7")
-	)
-	(wire
-		(pts
-			(xy 104.14 68.58) (xy 104.14 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d48c7b0e-dd29-4191-944c-0da31919be74")
-	)
-	(wire
-		(pts
-			(xy 109.22 68.58) (xy 104.14 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0a850ea-d716-4da2-b07a-132e472a2939")
 	)
 	(wire
 		(pts
@@ -1937,16 +1913,6 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 66.04) (xy 143.51 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec08793a-d0b4-4675-9152-fba062f70898")
-	)
-	(wire
-		(pts
 			(xy 73.66 99.06) (xy 83.82 99.06)
 		)
 		(stroke
@@ -1954,16 +1920,6 @@
 			(type default)
 		)
 		(uuid "eff5cc2e-60d4-4417-9ec8-8b8cd8a296bc")
-	)
-	(wire
-		(pts
-			(xy 129.54 63.5) (xy 143.51 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f47b0568-7ef7-48aa-a88f-2886ef430ca7")
 	)
 	(hierarchical_label "V33"
 		(shape output)
@@ -1987,7 +1943,7 @@
 		)
 		(uuid "36ddee13-91f7-450b-9b49-706b36ddfe0c")
 	)
-	(hierarchical_label "VIN_12V"
+	(hierarchical_label "V5_POE"
 		(shape input)
 		(at 25.4 63.5 180)
 		(effects
@@ -2177,96 +2133,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:L")
-		(at 151.13 63.5 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1909e551-6322-4b9f-9695-c20e4c51b3b5")
-		(property "Reference" "L1"
-			(at 151.13 64.77 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.9uH"
-			(at 151.13 61.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Inductor_SMD:L_Sunlord_MWSA0412S"
-			(at 151.13 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 151.13 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ">=2.7A Isat, DCR<100mR - confirm part"
-			(at 151.13 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 151.13 63.5 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3fd18229-886c-4c9c-bd9b-6eaa99ef8f80")
-		)
-		(pin "2"
-			(uuid "a06c8b9c-6eec-41e2-bd60-10ee1f74c97f")
-		)
-		(instances
-			(project "vbms-board"
-				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/e58ad258-adbe-4b03-bb68-281f8d28764e"
-					(reference "L1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 83.82 81.28 0)
 		(unit 1)
@@ -2351,96 +2217,6 @@
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/e58ad258-adbe-4b03-bb68-281f8d28764e"
 					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 139.7 66.04 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "402a2ebb-fb7b-4f0f-8eef-25af67959a39")
-		(property "Reference" "C6"
-			(at 137.16 65.41 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100nF"
-			(at 142.24 65.41 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 143.51 65.07 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "bootstrap"
-			(at 139.7 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 139.7 66.04 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1061b05e-7181-4c2e-bf2e-66b449fa2068")
-		)
-		(pin "2"
-			(uuid "193adbc5-f6d8-4d43-a85a-3a5117d77f4c")
-		)
-		(instances
-			(project "vbms-board"
-				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/e58ad258-adbe-4b03-bb68-281f8d28764e"
-					(reference "C6")
 					(unit 1)
 				)
 			)
@@ -2685,198 +2461,6 @@
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/e58ad258-adbe-4b03-bb68-281f8d28764e"
 					(reference "#FLG0801")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Regulator_Switching:AP63203WU")
-		(at 119.38 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a6dc2f11-18de-4fc3-8cc5-8e1be11c979b")
-		(property "Reference" "U6"
-			(at 111.76 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "AP63203WU"
-			(at 121.92 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
-			(at 119.38 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
-			(at 119.38 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "3.8-32V in, 3.3V 2A sync buck"
-			(at 119.38 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C780769"
-			(at 119.38 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5ee8265c-e5e5-4281-aa6a-47e5c9a4c08c")
-		)
-		(pin "2"
-			(uuid "69dadd28-e619-47af-922c-b9e6bacc7045")
-		)
-		(pin "3"
-			(uuid "ae4b9f21-5bf2-49b4-adf4-3e1e95e2f7db")
-		)
-		(pin "4"
-			(uuid "8057009c-775c-4228-bf5e-649aaca8acd3")
-		)
-		(pin "5"
-			(uuid "81362422-079f-4255-a475-588331d5626f")
-		)
-		(pin "6"
-			(uuid "70edaf19-0588-4ba3-94ae-d3680e13cef5")
-		)
-		(instances
-			(project "vbms-board"
-				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/e58ad258-adbe-4b03-bb68-281f8d28764e"
-					(reference "U6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_TVS")
-		(at 63.5 81.28 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a7bb8067-81e5-4c56-bf80-216451a24681")
-		(property "Reference" "D3"
-			(at 60.96 81.28 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SMAJ15CA"
-			(at 66.04 81.28 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 63.5 81.28 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 63.5 81.28 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "15V standoff TVS, after reverse-polarity diodes"
-			(at 63.5 81.28 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" ""
-			(at 63.5 81.28 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5b7ca576-3118-4844-903b-3a3d686ea7df")
-		)
-		(pin "2"
-			(uuid "761a0ffd-31f5-4ac2-887f-5757ff36198e")
-		)
-		(instances
-			(project "vbms-board"
-				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/e58ad258-adbe-4b03-bb68-281f8d28764e"
-					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -3403,4 +2987,117 @@
 			)
 		)
 	)
-)
+	(symbol
+		(lib_id "symbol:AP2114H-3.3")
+		(at 119.38 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5dfad7b2-67bd-4b48-a568-2d09b19a2e4f")
+		(property "Reference" "U6"
+			(at 114.3 59.055 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AP2114H-3.3"
+			(at 119.38 59.055 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
+			(at 119.38 73.66 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2114.pdf"
+			(at 119.38 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1A LDO 3.3V SOT-223"
+			(at 119.38 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C150716"
+			(at 119.38 63.5 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "24ae7b24-4c10-466d-84a0-e2e01946fc82")
+		)
+		(pin "2"
+			(uuid "1efbfbce-58db-4d70-867d-e47a5341ab54")
+		)
+		(pin "3"
+			(uuid "858d5bbe-eba9-4faa-9e39-38dc83bd7b23")
+		)
+		(instances
+			(project "vbms-board"
+				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/e58ad258-adbe-4b03-bb68-281f8d28764e"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 104.14 63.5) (xy 111.76 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8674db06-ca70-418e-9c0a-ff9535e81a5a")
+	)
+	(wire
+		(pts
+			(xy 127.0 63.5) (xy 162.56 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d50b8077-b812-4ed9-aa62-6f38023ed012")
+	)
+	(wire
+		(pts
+			(xy 119.38 71.12) (xy 119.38 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80b5cb7c-9fcd-494c-82e5-488d23b0f463")
+	)
+	)

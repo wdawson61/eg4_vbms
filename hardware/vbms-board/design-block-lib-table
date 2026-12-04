@@ -1,0 +1,4 @@
+(design_block_lib_table
+  (version 7)
+  (lib (name "blocks")(type "KiCad")(uri "${KIPRJMOD}/../libs/blocks/blocks.kicad_blocks")(options "")(descr ""))
+)
