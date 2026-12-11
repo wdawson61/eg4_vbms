@@ -1089,6 +1089,12 @@
           "label": "Polarity",
           "name": "Polarity",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "MPN",
+          "name": "MPN",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -1155,7 +1161,7 @@
         "uuid": "15f89055-a991-4b79-96e4-2d5845f8b3f7"
       }
     ],
-    "used_designators": "L1-3,TP1-2,U1-7,SW1,C1-29,D1-14,#PWR1-45,Y1,JP1-4,R1-24,H1-4,J1-9,#FLG1-3",
+    "used_designators": "AE1,SW1-2,C1-51,U1-7,J1-9,PS1,#FLG1-4,H1-4,R1-39,JP1-4,TP1-3,Y1-2,#PWR1-71,D1-15,L1-3",
     "variants": []
   },
   "sheets": [
@@ -1186,6 +1192,10 @@
     [
       "2652615c-8e48-42ec-9d68-d32b825593e1",
       "status"
+    ],
+    [
+      "a6f43caa-d279-47a6-931a-8068ea1b7469",
+      "ethernet"
     ]
   ],
   "text_variables": {},
