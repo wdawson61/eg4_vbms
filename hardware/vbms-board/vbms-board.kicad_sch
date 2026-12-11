@@ -5194,6 +5194,26 @@
 	)
 	(wire
 		(pts
+			(xy 134.62 33.02) (xy 179.07 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e616624-3251-4ecf-96d0-ec212ae4d528")
+	)
+	(wire
+		(pts
+			(xy 137.16 43.18) (xy 137.16 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ec52a7c-6703-4e20-8c78-56e80ebda73d")
+	)
+	(wire
+		(pts
 			(xy 130.81 63.5) (xy 173.99 63.5)
 		)
 		(stroke
@@ -5221,16 +5241,6 @@
 			(type default)
 		)
 		(uuid "19760e41-f98b-4d22-adb4-c359d8a41c6d")
-	)
-	(wire
-		(pts
-			(xy 173.99 50.8) (xy 158.75 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1c4bf4b4-09a7-4195-93c1-e2e3c702aef6")
 	)
 	(wire
 		(pts
@@ -5294,6 +5304,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 43.18) (xy 137.16 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d90762b-bb7f-4650-8cab-55fbc4776aa1")
+	)
+	(wire
+		(pts
 			(xy 217.17 58.42) (xy 241.3 58.42)
 		)
 		(stroke
@@ -5354,6 +5374,16 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 35.56) (xy 176.53 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "645d4dfd-a901-45d2-887f-7d70bd4c4f5c")
+	)
+	(wire
+		(pts
 			(xy 147.32 50.8) (xy 151.13 50.8)
 		)
 		(stroke
@@ -5384,6 +5414,16 @@
 	)
 	(wire
 		(pts
+			(xy 179.07 33.02) (xy 179.07 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71a55f28-e610-4262-9ddd-bb9550b0e9e8")
+	)
+	(wire
+		(pts
 			(xy 63.5 171.45) (xy 63.5 172.72)
 		)
 		(stroke
@@ -5401,6 +5441,16 @@
 			(type default)
 		)
 		(uuid "779dd0cd-344d-48de-a942-c6ccdf7b1b5a")
+	)
+	(wire
+		(pts
+			(xy 130.81 40.64) (xy 134.62 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d4fc069-fddf-4592-abad-4ea26576d233")
 	)
 	(wire
 		(pts
@@ -5614,6 +5664,16 @@
 	)
 	(wire
 		(pts
+			(xy 176.53 35.56) (xy 176.53 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddc0c161-33ad-4e12-b8f6-e32d4ef470d7")
+	)
+	(wire
+		(pts
 			(xy 52.07 163.83) (xy 52.07 161.29)
 		)
 		(stroke
@@ -5662,6 +5722,16 @@
 		)
 		(uuid "f8935af9-fe19-422d-a546-fe38ff83a4a2")
 	)
+	(wire
+		(pts
+			(xy 134.62 40.64) (xy 134.62 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9fdcc61-2cb1-423f-ba6a-02f06af56309")
+	)
 	(label "USB_DP"
 		(at 80.01 172.72 0)
 		(effects
@@ -5701,6 +5771,30 @@
 			(justify left bottom)
 		)
 		(uuid "e0b88f42-44d1-42f4-86ef-494ac6e1b132")
+	)
+	(global_label "V33"
+		(shape output)
+		(at 158.75 50.8 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2f2b273c-2284-4aeb-82d6-1ba92713fed8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 158.75 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(global_label "V5_POE"
 		(shape input)
@@ -8904,7 +8998,7 @@
 				)
 			)
 		)
-		(property "Description" "LED series resistor (~1.2 mA)"
+		(property "Description" "Power LED series resistor, ~1.3 mA from 3V3"
 			(at 154.94 50.8 90)
 			(hide yes)
 			(show_name no)
@@ -11093,7 +11187,7 @@
 				)
 			)
 		)
-		(property "Value" "Green"
+		(property "Value" "PWR"
 			(at 143.51 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11125,7 +11219,7 @@
 				)
 			)
 		)
-		(property "Description" "Status LED on GPIO3 (PWM via LEDC)"
+		(property "Description" "Power LED: 3V3 present (no firmware)"
 			(at 143.51 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -12714,6 +12808,26 @@
 				(justify right)
 			)
 		)
+		(pin "485T_RX" output
+			(at 130.81 40.64 0)
+			(uuid "0dfed72a-2a76-4168-8712-f1ce80d73420")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "485T_TX" input
+			(at 130.81 43.18 0)
+			(uuid "fd36b85f-e1d8-4a0b-8b4f-e7b4ff5e3f4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7"
@@ -12866,16 +12980,6 @@
 				(justify left)
 			)
 		)
-		(pin "LED" output
-			(at 173.99 50.8 180)
-			(uuid "917f4c4b-ddcf-44d8-bd5c-5a6d509f8e23")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "VCC" passive
 			(at 217.17 43.18 0)
 			(uuid "8c974508-3cb5-4e23-9650-968b15419a6f")
@@ -12999,6 +13103,26 @@
 		(pin "ETH_RST" output
 			(at 217.17 60.96 0)
 			(uuid "bfd85e19-0ff9-464b-adbf-fdf658ec9279")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "485T_TX" output
+			(at 176.53 40.64 90)
+			(uuid "9ecb3ffc-007c-434c-bd2e-092912ccf27b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "485T_RX" input
+			(at 179.07 40.64 90)
+			(uuid "d3ca3c16-2554-46fe-a61a-acd279a881a2")
 			(effects
 				(font
 					(size 1.27 1.27)

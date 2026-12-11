@@ -3848,16 +3848,16 @@
 		(uuid "42f8b48b-6541-4d2a-a55f-14e9e0e5636b")
 	)
 	(no_connect
-		(at 134.62 153.67)
-		(uuid "4487eed4-09d8-4143-8839-3996be08ea66")
-	)
-	(no_connect
 		(at 134.62 143.51)
 		(uuid "465da5e1-c9b1-44c8-b0c7-7564af09e12a")
 	)
 	(no_connect
 		(at 134.62 130.81)
 		(uuid "4df08c92-d3ff-44e9-985e-5b8506e6325a")
+	)
+	(no_connect
+		(at 88.9 102.87)
+		(uuid "66e522b7-7e3c-4979-8d48-b83057cd08f2")
 	)
 	(no_connect
 		(at 134.62 127)
@@ -3902,10 +3902,6 @@
 	(no_connect
 		(at 134.62 113.03)
 		(uuid "d73ab1e4-0745-4069-a9f8-f2585c8c6140")
-	)
-	(no_connect
-		(at 134.62 156.21)
-		(uuid "d8dc83b7-e8d2-471a-9f23-e9a576e983e2")
 	)
 	(no_connect
 		(at 88.9 153.67)
@@ -4475,6 +4471,16 @@
 	)
 	(wire
 		(pts
+			(xy 134.62 156.21) (xy 144.78 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79cd94a7-b2b2-4a1e-b1f2-ca9885993f6f")
+	)
+	(wire
+		(pts
 			(xy 175.26 109.22) (xy 175.26 105.41)
 		)
 		(stroke
@@ -4685,16 +4691,6 @@
 	)
 	(wire
 		(pts
-			(xy 77.47 102.87) (xy 88.9 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6aab37b-96c2-41a1-b148-79f3103cd341")
-	)
-	(wire
-		(pts
 			(xy 163.83 182.88) (xy 157.48 182.88)
 		)
 		(stroke
@@ -4865,6 +4861,16 @@
 	)
 	(wire
 		(pts
+			(xy 134.62 153.67) (xy 144.78 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5cf9bab-dd0e-4e29-a55e-422b3838cc08")
+	)
+	(wire
+		(pts
 			(xy 52.07 83.82) (xy 63.5 83.82)
 		)
 		(stroke
@@ -4999,6 +5005,17 @@
 		)
 		(uuid "4697df57-70f9-470c-9847-5992185bdc1f")
 	)
+	(hierarchical_label "485T_RX"
+		(shape input)
+		(at 144.78 156.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "49380019-276c-40d5-b0d6-a03ceb73d6d4")
+	)
 	(hierarchical_label "ETH_RST"
 		(shape output)
 		(at 77.47 120.65 180)
@@ -5009,6 +5026,17 @@
 			(justify right)
 		)
 		(uuid "4cfcc609-79db-4709-b35e-808f90a2fbe5")
+	)
+	(hierarchical_label "485T_TX"
+		(shape output)
+		(at 144.78 153.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4f8a4b09-c318-444f-b7ab-bd6425794934")
 	)
 	(hierarchical_label "VCC"
 		(shape passive)
@@ -5075,17 +5103,6 @@
 			(justify right)
 		)
 		(uuid "bf923a11-5a39-4e67-bdfa-41ae263f1a8b")
-	)
-	(hierarchical_label "LED"
-		(shape output)
-		(at 77.47 102.87 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c54b63b8-30c6-404c-8e62-198e7e82e8c4")
 	)
 	(hierarchical_label "INV_TX"
 		(shape output)
