@@ -1521,6 +1521,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "V5 = 5V after the D2/D3 OR (PoE or USB). Feeds U2 and the pack-port LED anodes (U9 sink)."
+		(exclude_from_sim no)
+		(at 96.52 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d10fb3dd-d0e7-487b-9bd2-3d118df952d2")
+	)
 	(junction
 		(at 162.56 63.5)
 		(diameter 0)
@@ -1538,6 +1549,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3e6536f2-cb6d-46c4-8e8a-fe26191e914c")
+	)
+	(junction
+		(at 102.87 63.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5c53cf9b-ef4a-41b4-9488-2fd8a7c95acb")
 	)
 	(junction
 		(at 55.88 63.5)
@@ -1653,6 +1670,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 63.5) (xy 102.87 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18d6b865-f761-41d1-b880-da748c79e63b")
+	)
+	(wire
+		(pts
 			(xy 182.88 63.5) (xy 190.5 63.5)
 		)
 		(stroke
@@ -1743,6 +1770,16 @@
 	)
 	(wire
 		(pts
+			(xy 93.98 63.5) (xy 102.87 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d001224-bde6-4e24-9865-cc86a65ea5fd")
+	)
+	(wire
+		(pts
 			(xy 119.38 99.06) (xy 162.56 99.06)
 		)
 		(stroke
@@ -1780,16 +1817,6 @@
 			(type default)
 		)
 		(uuid "864ecf01-4384-4503-be60-afed227fe8d8")
-	)
-	(wire
-		(pts
-			(xy 93.98 63.5) (xy 111.76 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8d2b2b63-28b3-424a-8a81-e5fde5fa0fd2")
 	)
 	(wire
 		(pts
@@ -1863,6 +1890,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 63.5) (xy 111.76 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf6f4c37-f2c8-43be-b43b-d1bf3974d756")
+	)
+	(wire
+		(pts
 			(xy 49.53 76.2) (xy 55.88 76.2)
 		)
 		(stroke
@@ -1920,6 +1957,30 @@
 			(type default)
 		)
 		(uuid "eff5cc2e-60d4-4417-9ec8-8b8cd8a296bc")
+	)
+	(global_label "V5"
+		(shape passive)
+		(at 102.87 55.88 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3d10d6c3-9fc8-4c2a-9d24-4a4807354222")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 102.87 55.88 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 	)
 	(hierarchical_label "V33"
 		(shape output)

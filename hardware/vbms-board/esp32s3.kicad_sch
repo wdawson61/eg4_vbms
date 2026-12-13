@@ -3619,6 +3619,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "GPIO33/34/35 = SPI SDI/CLK/CS to U9 TLC5926\n(pack-port LEDs, CS drives LE latch, no MISO).\nGPIO36/37/38/1 = inverter-jack LEDs, active low."
+		(exclude_from_sim no)
+		(at 15.24 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "98c5cf7b-36bd-4440-81ba-a3b2abf1ca37")
+	)
 	(junction
 		(at 63.5 83.82)
 		(diameter 0)
@@ -3820,14 +3831,6 @@
 		(uuid "08aad282-bf72-4f27-b63b-475994a80694")
 	)
 	(no_connect
-		(at 88.9 163.83)
-		(uuid "0918a943-da35-430f-9eef-b52fb7d2eb12")
-	)
-	(no_connect
-		(at 88.9 156.21)
-		(uuid "0ba6ee25-b7ee-494c-8494-d4f07967c1d9")
-	)
-	(no_connect
 		(at 134.62 140.97)
 		(uuid "13fcd554-7cd4-4843-8594-0464dbe2abb4")
 	)
@@ -3856,20 +3859,12 @@
 		(uuid "4df08c92-d3ff-44e9-985e-5b8506e6325a")
 	)
 	(no_connect
-		(at 88.9 102.87)
-		(uuid "66e522b7-7e3c-4979-8d48-b83057cd08f2")
-	)
-	(no_connect
 		(at 134.62 127)
 		(uuid "679ee8a6-6404-4a9a-a5f4-ea41e0b0608f")
 	)
 	(no_connect
 		(at 134.62 146.05)
 		(uuid "7657555d-f151-4427-9920-1a819aa2e11c")
-	)
-	(no_connect
-		(at 88.9 151.13)
-		(uuid "78718594-51d7-4246-b794-4c7867c164d7")
 	)
 	(no_connect
 		(at 134.62 135.89)
@@ -3884,16 +3879,8 @@
 		(uuid "9a7776c1-5935-4086-905d-31d2f0414dbf")
 	)
 	(no_connect
-		(at 88.9 158.75)
-		(uuid "a79af41c-b39d-4505-bcea-4038fd74c140")
-	)
-	(no_connect
 		(at 134.62 148.59)
 		(uuid "c857d1b6-4408-4ba7-9096-4e707bfa8e66")
-	)
-	(no_connect
-		(at 88.9 161.29)
-		(uuid "caa80537-d72a-4979-a2c9-1a185f525654")
 	)
 	(no_connect
 		(at 134.62 110.49)
@@ -3902,10 +3889,6 @@
 	(no_connect
 		(at 134.62 113.03)
 		(uuid "d73ab1e4-0745-4069-a9f8-f2585c8c6140")
-	)
-	(no_connect
-		(at 88.9 153.67)
-		(uuid "ea14be68-2732-44c2-94f4-844f80edb0c0")
 	)
 	(no_connect
 		(at 134.62 115.57)
@@ -4081,6 +4064,16 @@
 	)
 	(wire
 		(pts
+			(xy 77.47 151.13) (xy 88.9 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2180fc4e-4863-4fca-9244-969f925e6f62")
+	)
+	(wire
+		(pts
 			(xy 172.72 176.53) (xy 172.72 181.61)
 		)
 		(stroke
@@ -4121,6 +4114,16 @@
 	)
 	(wire
 		(pts
+			(xy 77.47 156.21) (xy 88.9 156.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38272fc9-860f-4df4-b9c2-ea1795aa699f")
+	)
+	(wire
+		(pts
 			(xy 168.91 71.12) (xy 171.45 71.12)
 		)
 		(stroke
@@ -4158,6 +4161,16 @@
 			(type default)
 		)
 		(uuid "3fdd94b1-7721-4ba8-850f-ab419d19d31b")
+	)
+	(wire
+		(pts
+			(xy 77.47 163.83) (xy 88.9 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41ee0c76-ed3d-43d8-9ae2-6314036e6556")
 	)
 	(wire
 		(pts
@@ -4331,6 +4344,16 @@
 	)
 	(wire
 		(pts
+			(xy 77.47 161.29) (xy 88.9 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f6eab97-152f-4bac-9124-ec363e554133")
+	)
+	(wire
+		(pts
 			(xy 107.95 95.25) (xy 107.95 68.58)
 		)
 		(stroke
@@ -4458,6 +4481,16 @@
 			(type default)
 		)
 		(uuid "7505a0e8-955f-4441-a400-52ce43219f67")
+	)
+	(wire
+		(pts
+			(xy 77.47 153.67) (xy 88.9 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75670469-aa19-4d3b-8c88-54ff33f62522")
 	)
 	(wire
 		(pts
@@ -4891,6 +4924,16 @@
 	)
 	(wire
 		(pts
+			(xy 77.47 102.87) (xy 88.9 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9e26e60-3348-4e16-a5a1-eaeaa64932b5")
+	)
+	(wire
+		(pts
 			(xy 157.48 189.23) (xy 157.48 191.77)
 		)
 		(stroke
@@ -4898,6 +4941,16 @@
 			(type default)
 		)
 		(uuid "ec691eb1-1247-4df3-8389-3381a1747f94")
+	)
+	(wire
+		(pts
+			(xy 77.47 158.75) (xy 88.9 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1a84f3d-0670-4ab1-b6e0-9cbd0da3948e")
 	)
 	(wire
 		(pts
@@ -4939,6 +4992,17 @@
 		)
 		(uuid "f1da3d1b-babc-412f-b852-d35cfdf8e4f5")
 	)
+	(hierarchical_label "INV_LEDA_G"
+		(shape output)
+		(at 77.47 158.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "05be6105-69d8-4869-9fe2-bcc34298f2e1")
+	)
 	(hierarchical_label "USB_DP"
 		(shape bidirectional)
 		(at 77.47 143.51 180)
@@ -4950,6 +5014,17 @@
 		)
 		(uuid "0b7b4b75-b718-41ed-bacf-e1f648f84e34")
 	)
+	(hierarchical_label "INV_LEDA_Y"
+		(shape output)
+		(at 77.47 161.29 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "10f73aa5-4a05-4402-a17d-00590a3b7032")
+	)
 	(hierarchical_label "ETH_INT"
 		(shape input)
 		(at 77.47 133.35 180)
@@ -4960,6 +5035,17 @@
 			(justify right)
 		)
 		(uuid "1217c3b2-d81e-4cdd-88dc-b7206ace3970")
+	)
+	(hierarchical_label "INV_LEDB_G"
+		(shape output)
+		(at 77.47 163.83 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2251849e-c7b1-4044-a8fa-57501d6a2e2e")
 	)
 	(hierarchical_label "VCC"
 		(shape passive)
@@ -4994,7 +5080,7 @@
 		)
 		(uuid "3bf3f56b-c155-42c0-b2fa-365d54835214")
 	)
-	(hierarchical_label "485_TX"
+	(hierarchical_label "485A_TX"
 		(shape output)
 		(at 77.47 135.89 180)
 		(effects
@@ -5005,7 +5091,7 @@
 		)
 		(uuid "4697df57-70f9-470c-9847-5992185bdc1f")
 	)
-	(hierarchical_label "485T_RX"
+	(hierarchical_label "485B_RX"
 		(shape input)
 		(at 144.78 156.21 0)
 		(effects
@@ -5027,7 +5113,7 @@
 		)
 		(uuid "4cfcc609-79db-4709-b35e-808f90a2fbe5")
 	)
-	(hierarchical_label "485T_TX"
+	(hierarchical_label "485B_TX"
 		(shape output)
 		(at 144.78 153.67 0)
 		(effects
@@ -5049,7 +5135,18 @@
 		)
 		(uuid "5397aa81-8178-45a4-8026-4bfbb4593e70")
 	)
-	(hierarchical_label "485_RX"
+	(hierarchical_label "LED_CLK"
+		(shape output)
+		(at 77.47 153.67 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "591d589c-625a-43dd-9ce3-e9a2b23e6ca0")
+	)
+	(hierarchical_label "485A_RX"
 		(shape input)
 		(at 77.47 138.43 180)
 		(effects
@@ -5071,6 +5168,17 @@
 		)
 		(uuid "7f27a447-86cf-43c2-8d76-68ccdfbd1719")
 	)
+	(hierarchical_label "LED_LE"
+		(shape output)
+		(at 77.47 156.21 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "87635c27-3798-4c31-8de8-ea37c1a67c2b")
+	)
 	(hierarchical_label "ETH_MISO"
 		(shape input)
 		(at 77.47 130.81 180)
@@ -5082,6 +5190,17 @@
 		)
 		(uuid "8a23c6ad-fcea-4005-be51-ae9cde8e48b2")
 	)
+	(hierarchical_label "LED_SDI"
+		(shape output)
+		(at 77.47 151.13 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "8def9e7a-2fbe-48ea-9885-f3f20d728065")
+	)
 	(hierarchical_label "INV_RX"
 		(shape input)
 		(at 77.47 115.57 180)
@@ -5092,6 +5211,17 @@
 			(justify right)
 		)
 		(uuid "a240ba75-0798-4512-a006-d285853d7f53")
+	)
+	(hierarchical_label "INV_LEDB_Y"
+		(shape output)
+		(at 77.47 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ad8f2787-10f0-44ff-bfc8-feb95503e4b8")
 	)
 	(hierarchical_label "BTN"
 		(shape input)
@@ -7354,7 +7484,7 @@
 				)
 			)
 		)
-		(property "Footprint" "footprint:SW-TH_4P-L7.5-W6.0-P4.50"
+		(property "Footprint" "footprint:SKHLLBA010"
 			(at 158.75 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -7387,7 +7517,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25168849"
+		(property "LCSC" "C115343"
 			(at 158.75 113.03 0)
 			(hide yes)
 			(show_name no)

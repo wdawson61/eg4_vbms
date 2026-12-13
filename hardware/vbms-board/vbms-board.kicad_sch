@@ -5154,6 +5154,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 53.34) (xy 173.99 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00ab3d65-6c51-45d7-b06c-ecfef6fd6596")
+	)
+	(wire
+		(pts
 			(xy 40.64 157.48) (xy 44.45 157.48)
 		)
 		(stroke
@@ -5184,13 +5194,23 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 50.8) (xy 139.7 53.34)
+			(xy 139.7 101.6) (xy 139.7 104.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "0ceb3c9f-f8ff-4db1-8d64-8d16f534f904")
+	)
+	(wire
+		(pts
+			(xy 190.5 76.2) (xy 190.5 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e21e910-cf17-4cd7-a1de-e0f0fb298562")
 	)
 	(wire
 		(pts
@@ -5211,16 +5231,6 @@
 			(type default)
 		)
 		(uuid "0ec52a7c-6703-4e20-8c78-56e80ebda73d")
-	)
-	(wire
-		(pts
-			(xy 130.81 63.5) (xy 173.99 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0f67f496-4b12-49b1-9e4a-1534d4086529")
 	)
 	(wire
 		(pts
@@ -5261,6 +5271,36 @@
 			(type default)
 		)
 		(uuid "206ffe1c-1049-472d-a188-90efb34f0c3e")
+	)
+	(wire
+		(pts
+			(xy 130.81 73.66) (xy 153.67 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21bb0c2d-2012-405a-9784-f8be598f4a12")
+	)
+	(wire
+		(pts
+			(xy 187.96 76.2) (xy 187.96 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "255c3e11-10e8-4981-92e0-e344fb6ed944")
+	)
+	(wire
+		(pts
+			(xy 151.13 71.12) (xy 151.13 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "257f9a3d-c99a-48af-ad99-9dc954d38afe")
 	)
 	(wire
 		(pts
@@ -5344,6 +5384,16 @@
 	)
 	(wire
 		(pts
+			(xy 128.27 93.98) (xy 176.53 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4aca4c00-da78-4c0e-a5e9-6c33eb68267d")
+	)
+	(wire
+		(pts
 			(xy 52.07 157.48) (xy 52.07 161.29)
 		)
 		(stroke
@@ -5374,6 +5424,16 @@
 	)
 	(wire
 		(pts
+			(xy 125.73 96.52) (xy 176.53 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6322a898-d1f6-4d54-908b-43001a2f4693")
+	)
+	(wire
+		(pts
 			(xy 137.16 35.56) (xy 176.53 35.56)
 		)
 		(stroke
@@ -5384,7 +5444,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 50.8) (xy 151.13 50.8)
+			(xy 147.32 101.6) (xy 151.13 101.6)
 		)
 		(stroke
 			(width 0)
@@ -5434,6 +5494,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 71.12) (xy 151.13 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "757644ee-fa05-4707-a007-c67d1be2c46b")
+	)
+	(wire
+		(pts
 			(xy 162.56 72.39) (xy 173.99 72.39)
 		)
 		(stroke
@@ -5441,6 +5511,16 @@
 			(type default)
 		)
 		(uuid "779dd0cd-344d-48de-a942-c6ccdf7b1b5a")
+	)
+	(wire
+		(pts
+			(xy 153.67 73.66) (xy 153.67 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7926f129-b1bb-4d34-b003-24b7489a0a52")
 	)
 	(wire
 		(pts
@@ -5464,6 +5544,16 @@
 	)
 	(wire
 		(pts
+			(xy 185.42 76.2) (xy 185.42 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8495f8e7-7d33-44df-8db2-deaa8a7faff9")
+	)
+	(wire
+		(pts
 			(xy 140.97 147.32) (xy 149.86 147.32)
 		)
 		(stroke
@@ -5484,6 +5574,36 @@
 	)
 	(wire
 		(pts
+			(xy 193.04 76.2) (xy 193.04 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bbd940a-fd78-4b71-87a5-112dd7547a1f")
+	)
+	(wire
+		(pts
+			(xy 128.27 78.74) (xy 128.27 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e01e9e0-29d5-4d63-b774-2564b3131126")
+	)
+	(wire
+		(pts
+			(xy 130.81 55.88) (xy 173.99 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9521980c-0713-47ca-99fc-ec892c77b9b7")
+	)
+	(wire
+		(pts
 			(xy 58.42 152.4) (xy 106.68 152.4)
 		)
 		(stroke
@@ -5491,6 +5611,26 @@
 			(type default)
 		)
 		(uuid "99bb943f-2512-4349-aed0-a2062a5ee7c4")
+	)
+	(wire
+		(pts
+			(xy 125.73 78.74) (xy 125.73 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bd775ce-8c10-4a62-b9db-11b8c76543f9")
+	)
+	(wire
+		(pts
+			(xy 151.13 63.5) (xy 173.99 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a283bedc-c8c8-4456-b6ed-70470d607b8d")
 	)
 	(wire
 		(pts
@@ -5584,13 +5724,13 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 66.04) (xy 173.99 66.04)
+			(xy 130.81 50.8) (xy 173.99 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cc14c639-62c0-45e8-97f6-8c75ba607058")
+		(uuid "c76de44f-d4bd-4d4e-b18e-57d05d29afd1")
 	)
 	(wire
 		(pts
@@ -5661,6 +5801,16 @@
 			(type default)
 		)
 		(uuid "dc6806ab-793b-4300-a90b-e55648dc5b2d")
+	)
+	(wire
+		(pts
+			(xy 153.67 66.04) (xy 173.99 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd8c7641-9f5a-4cb1-83ce-803531d64ac7")
 	)
 	(wire
 		(pts
@@ -5774,7 +5924,7 @@
 	)
 	(global_label "V33"
 		(shape output)
-		(at 158.75 50.8 0)
+		(at 158.75 101.6 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5784,7 +5934,7 @@
 		)
 		(uuid "2f2b273c-2284-4aeb-82d6-1ba92713fed8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 158.75 50.8 0)
+			(at 158.75 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8709,7 +8859,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 139.7 53.34 0)
+		(at 139.7 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8719,7 +8869,7 @@
 		(dnp no)
 		(uuid "3a3c26b2-f33f-4e89-a6e0-6d80324a1f7f")
 		(property "Reference" "#PWR04"
-			(at 139.7 59.69 0)
+			(at 139.7 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8729,7 +8879,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 139.7 57.15 0)
+			(at 139.7 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8739,7 +8889,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 139.7 53.34 0)
+			(at 139.7 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8750,7 +8900,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 53.34 0)
+			(at 139.7 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8761,7 +8911,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 139.7 53.34 0)
+			(at 139.7 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8947,7 +9097,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 154.94 50.8 90)
+		(at 154.94 101.6 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8957,7 +9107,7 @@
 		(dnp no)
 		(uuid "6f468a70-4c8f-40f4-bfad-c5fd784ed375")
 		(property "Reference" "R5"
-			(at 154.94 48.26 0)
+			(at 154.94 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8967,7 +9117,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 154.94 53.34 0)
+			(at 154.94 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8977,7 +9127,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 155.19 49.78 0)
+			(at 155.19 100.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8988,7 +9138,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 50.8 90)
+			(at 154.94 101.6 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8999,7 +9149,7 @@
 			)
 		)
 		(property "Description" "Power LED series resistor, ~1.3 mA from 3V3"
-			(at 154.94 50.8 90)
+			(at 154.94 101.6 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9010,7 +9160,7 @@
 			)
 		)
 		(property "LCSC" "C11702"
-			(at 154.94 50.8 90)
+			(at 154.94 101.6 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9021,7 +9171,7 @@
 			)
 		)
 		(property "Breakdown Voltage (Vbr)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9032,7 +9182,7 @@
 			)
 		)
 		(property "Clamping Voltage@Ipp" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9043,7 +9193,7 @@
 			)
 		)
 		(property "Contact Discharge Vesd" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9054,7 +9204,7 @@
 			)
 		)
 		(property "Continuous Drain Current (Id)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9065,7 +9215,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9076,7 +9226,7 @@
 			)
 		)
 		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9087,7 +9237,7 @@
 			)
 		)
 		(property "Drain Source Voltage (Vdss)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9098,7 +9248,7 @@
 			)
 		)
 		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9109,7 +9259,7 @@
 			)
 		)
 		(property "Height" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9120,7 +9270,7 @@
 			)
 		)
 		(property "Input Capacitance (Ciss@Vds)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9131,7 +9281,7 @@
 			)
 		)
 		(property "Junction Capacitance(Cj)@1Mhz" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9142,7 +9292,7 @@
 			)
 		)
 		(property "Manufacturer_Name" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9153,7 +9303,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9164,7 +9314,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9175,7 +9325,7 @@
 			)
 		)
 		(property "Number Of Lines" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9186,7 +9336,7 @@
 			)
 		)
 		(property "Operating Temperature" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9197,7 +9347,7 @@
 			)
 		)
 		(property "Peak Pulse Current(Ipp)@8/20Us" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9208,7 +9358,7 @@
 			)
 		)
 		(property "Peak Pulse Power(Ppp)@8/20Us" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9219,7 +9369,7 @@
 			)
 		)
 		(property "Polarity" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9230,7 +9380,7 @@
 			)
 		)
 		(property "Power Dissipation (Pd)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9241,7 +9391,7 @@
 			)
 		)
 		(property "Reverse Leakage Current" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9252,7 +9402,7 @@
 			)
 		)
 		(property "Reverse Stand-Off Voltage (Vrwm)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9263,7 +9413,7 @@
 			)
 		)
 		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9274,7 +9424,7 @@
 			)
 		)
 		(property "Sim.Device" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9285,7 +9435,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9296,7 +9446,7 @@
 			)
 		)
 		(property "Total Gate Charge (Qg@Vgs)" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9307,7 +9457,7 @@
 			)
 		)
 		(property "Type" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9318,7 +9468,7 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 154.94 50.8 0)
+			(at 154.94 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11168,7 +11318,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 143.51 50.8 0)
+		(at 143.51 101.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11178,7 +11328,7 @@
 		(dnp no)
 		(uuid "b7797652-71bd-4873-ae8c-56772337844a")
 		(property "Reference" "D1"
-			(at 143.51 48.26 0)
+			(at 143.51 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11188,7 +11338,7 @@
 			)
 		)
 		(property "Value" "PWR"
-			(at 143.51 53.34 0)
+			(at 143.51 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11198,7 +11348,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11209,7 +11359,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11220,7 +11370,7 @@
 			)
 		)
 		(property "Description" "Power LED: 3V3 present (no firmware)"
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11231,7 +11381,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11242,7 +11392,7 @@
 			)
 		)
 		(property "Breakdown Voltage (Vbr)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11253,7 +11403,7 @@
 			)
 		)
 		(property "Clamping Voltage@Ipp" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11264,7 +11414,7 @@
 			)
 		)
 		(property "Contact Discharge Vesd" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11275,7 +11425,7 @@
 			)
 		)
 		(property "Continuous Drain Current (Id)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11286,7 +11436,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11297,7 +11447,7 @@
 			)
 		)
 		(property "Drain Source On Resistance (RDS(on)@Vgs,Id)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11308,7 +11458,7 @@
 			)
 		)
 		(property "Drain Source Voltage (Vdss)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11319,7 +11469,7 @@
 			)
 		)
 		(property "Gate Threshold Voltage (Vgs(th)@Id)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11330,7 +11480,7 @@
 			)
 		)
 		(property "Height" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11341,7 +11491,7 @@
 			)
 		)
 		(property "Input Capacitance (Ciss@Vds)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11352,7 +11502,7 @@
 			)
 		)
 		(property "Junction Capacitance(Cj)@1Mhz" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11363,7 +11513,7 @@
 			)
 		)
 		(property "Manufacturer_Name" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11374,7 +11524,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11385,7 +11535,7 @@
 			)
 		)
 		(property "Mouser Price/Stock" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11396,7 +11546,7 @@
 			)
 		)
 		(property "Number Of Lines" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11407,7 +11557,7 @@
 			)
 		)
 		(property "Operating Temperature" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11418,7 +11568,7 @@
 			)
 		)
 		(property "Peak Pulse Current(Ipp)@8/20Us" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11429,7 +11579,7 @@
 			)
 		)
 		(property "Peak Pulse Power(Ppp)@8/20Us" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11440,7 +11590,7 @@
 			)
 		)
 		(property "Polarity" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11451,7 +11601,7 @@
 			)
 		)
 		(property "Power Dissipation (Pd)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11462,7 +11612,7 @@
 			)
 		)
 		(property "Reverse Leakage Current" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11473,7 +11623,7 @@
 			)
 		)
 		(property "Reverse Stand-Off Voltage (Vrwm)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11484,7 +11634,7 @@
 			)
 		)
 		(property "Reverse Transfer Capacitance (Crss@Vds)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11495,7 +11645,7 @@
 			)
 		)
 		(property "Sim.Device" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11506,7 +11656,7 @@
 			)
 		)
 		(property "Sim.Pins" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11517,7 +11667,7 @@
 			)
 		)
 		(property "Total Gate Charge (Qg@Vgs)" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11528,7 +11678,7 @@
 			)
 		)
 		(property "Type" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11539,7 +11689,7 @@
 			)
 		)
 		(property "Mouser Part Number" ""
-			(at 143.51 50.8 0)
+			(at 143.51 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12685,7 +12835,7 @@
 		)
 	)
 	(sheet
-		(at 110.49 58.42)
+		(at 110.49 66.04)
 		(size 20.32 12.7)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12701,7 +12851,7 @@
 		)
 		(uuid "24b814b7-db4c-4af2-ad31-570bd2ee72fd")
 		(property "Sheetname" "can"
-			(at 110.49 57.7084 0)
+			(at 110.49 65.3284 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12712,7 +12862,7 @@
 			)
 		)
 		(property "Sheetfile" "can.kicad_sch"
-			(at 110.49 71.7046 0)
+			(at 110.49 79.3246 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12723,7 +12873,7 @@
 			)
 		)
 		(pin "CAN_TX" input
-			(at 130.81 63.5 0)
+			(at 130.81 71.12 0)
 			(uuid "8e05f59e-5685-4dc7-9bc0-39aa455cfcf4")
 			(effects
 				(font
@@ -12733,13 +12883,33 @@
 			)
 		)
 		(pin "CAN_RX" output
-			(at 130.81 66.04 0)
+			(at 130.81 73.66 0)
 			(uuid "fbdb46ec-564a-41c9-93b5-0728d07a8abf")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "CANH" bidirectional
+			(at 125.73 78.74 270)
+			(uuid "b6bc7976-00fb-45b3-8b77-875ded3961f8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CANL" bidirectional
+			(at 128.27 78.74 270)
+			(uuid "d6c79e37-bc0a-4824-b1c8-57a4e74e8ea2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
@@ -12752,7 +12922,7 @@
 	)
 	(sheet
 		(at 110.49 38.1)
-		(size 20.32 15.24)
+		(size 20.32 20.32)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -12778,7 +12948,7 @@
 			)
 		)
 		(property "Sheetfile" "rs485.kicad_sch"
-			(at 110.49 53.9246 0)
+			(at 110.49 59.0046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12788,7 +12958,7 @@
 				(justify left top)
 			)
 		)
-		(pin "485_RX" output
+		(pin "485A_RX" output
 			(at 130.81 45.72 0)
 			(uuid "13bb5207-418a-4ff3-9609-edef0c28ddb6")
 			(effects
@@ -12798,7 +12968,7 @@
 				(justify right)
 			)
 		)
-		(pin "485_TX" input
+		(pin "485A_TX" input
 			(at 130.81 48.26 0)
 			(uuid "c6b7c357-e6d3-42c4-ab10-21eb151222a9")
 			(effects
@@ -12808,7 +12978,7 @@
 				(justify right)
 			)
 		)
-		(pin "485T_RX" output
+		(pin "485B_RX" output
 			(at 130.81 40.64 0)
 			(uuid "0dfed72a-2a76-4168-8712-f1ce80d73420")
 			(effects
@@ -12818,9 +12988,39 @@
 				(justify right)
 			)
 		)
-		(pin "485T_TX" input
+		(pin "485B_TX" input
 			(at 130.81 43.18 0)
 			(uuid "fd36b85f-e1d8-4a0b-8b4f-e7b4ff5e3f4f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LED_SDI" input
+			(at 130.81 50.8 0)
+			(uuid "41384ad8-5b8d-4ef2-af89-477c147bf69d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LED_CLK" input
+			(at 130.81 53.34 0)
+			(uuid "747a72e4-9713-46de-907c-8ec190976c24")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LED_LE" input
+			(at 130.81 55.88 0)
+			(uuid "fbac5456-3fbb-4569-af38-04dd9fa4fcab")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12940,7 +13140,7 @@
 				(justify left top)
 			)
 		)
-		(pin "485_RX" input
+		(pin "485A_RX" input
 			(at 173.99 45.72 180)
 			(uuid "2c9ef504-fd3e-43b1-9448-02ca349d905b")
 			(effects
@@ -12950,7 +13150,7 @@
 				(justify left)
 			)
 		)
-		(pin "485_TX" output
+		(pin "485A_TX" output
 			(at 173.99 48.26 180)
 			(uuid "208126f4-fc57-4164-861f-e818343310d7")
 			(effects
@@ -13110,7 +13310,7 @@
 				(justify right)
 			)
 		)
-		(pin "485T_TX" output
+		(pin "485B_TX" output
 			(at 176.53 40.64 90)
 			(uuid "9ecb3ffc-007c-434c-bd2e-092912ccf27b")
 			(effects
@@ -13120,7 +13320,7 @@
 				(justify right)
 			)
 		)
-		(pin "485T_RX" input
+		(pin "485B_RX" input
 			(at 179.07 40.64 90)
 			(uuid "d3ca3c16-2554-46fe-a61a-acd279a881a2")
 			(effects
@@ -13128,6 +13328,76 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "LED_SDI" output
+			(at 173.99 50.8 180)
+			(uuid "7b2ef08b-2652-426b-8992-3a930ab60c20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "LED_CLK" output
+			(at 173.99 53.34 180)
+			(uuid "edbffb1a-665d-4c65-8c95-d952f9ec120d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "LED_LE" output
+			(at 173.99 55.88 180)
+			(uuid "de6018e8-d4a5-4804-bf68-d93d19fb23f9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "INV_LEDA_G" output
+			(at 185.42 76.2 270)
+			(uuid "7a7351db-d294-466c-b969-093e81c3d40c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "INV_LEDA_Y" output
+			(at 187.96 76.2 270)
+			(uuid "908110af-d19d-4829-b71f-bd2633e611d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "INV_LEDB_G" output
+			(at 190.5 76.2 270)
+			(uuid "f53e4e94-54fe-4202-aa12-0fab05959ad0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "INV_LEDB_Y" output
+			(at 193.04 76.2 270)
+			(uuid "9f652468-4182-4b29-9f44-d67fd13d21f2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
@@ -13140,7 +13410,7 @@
 	)
 	(sheet
 		(at 176.53 88.9)
-		(size 20.32 12.7)
+		(size 20.32 20.32)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -13166,7 +13436,7 @@
 			)
 		)
 		(property "Sheetfile" "inv485.kicad_sch"
-			(at 176.53 104 0)
+			(at 176.53 111.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13194,6 +13464,66 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "INV_LEDA_G" input
+			(at 185.42 88.9 90)
+			(uuid "95f409c7-90a4-4e78-803f-b683f9076b10")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "INV_LEDA_Y" input
+			(at 187.96 88.9 90)
+			(uuid "da66c67e-0433-41b6-97cc-60e8109c4d39")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "INV_LEDB_G" input
+			(at 190.5 88.9 90)
+			(uuid "83ec5ad7-eeac-483d-971a-17e205ee566f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "INV_LEDB_Y" input
+			(at 193.04 88.9 90)
+			(uuid "014439a7-66ba-4e6e-8a95-232baba844bf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CANL" bidirectional
+			(at 176.53 93.98 180)
+			(uuid "ddad169f-034f-44d8-8538-7f93af38dcb4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CANH" bidirectional
+			(at 176.53 96.52 180)
+			(uuid "c79abf7e-5831-4f5e-ae6c-556f1e531b6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
