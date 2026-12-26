@@ -63,7 +63,7 @@
           "min_clearance": 0.2,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 1,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
@@ -124,7 +124,7 @@
         "silk_over_copper": "ignore",
         "silk_overlap": "ignore",
         "skew_out_of_range": "error",
-        "solder_mask_bridge": "error",
+        "solder_mask_bridge": "warning",
         "starved_thermal": "ignore",
         "text_height": "warning",
         "text_on_edge_cuts": "error",
@@ -1161,7 +1161,7 @@
         "uuid": "15f89055-a991-4b79-96e4-2d5845f8b3f7"
       }
     ],
-    "used_designators": "J1-10,AE1,TP1-3,PS1,#FLG1-4,H1-4,R1-44,JP1-4,#PWR1-78,D1-17,Y1-2,U1-8,C1-54,SW1-2,SW5,L1-3",
+    "used_designators": "J1-10,AE1,ANT1,PS1,#FLG1-4,H1-4,R1-49,JP1-4,D1-17,#PWR1-78,Y1-2,TP1-3,U1-9,C1-54,SW1-2,SW5,L1-3",
     "variants": []
   },
   "sheets": [

@@ -3016,7 +3016,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "022e3bd6-ac06-4f48-b1ee-a67e613d979c")
-		(property "Reference" "R43"
+		(property "Reference" "R31"
 			(at 91.44 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3089,7 +3089,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R43")
+					(reference "R31")
 					(unit 1)
 				)
 			)
@@ -3106,7 +3106,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "02b95d66-1d64-41da-a872-6d9e1da5e5cc")
-		(property "Reference" "J8"
+		(property "Reference" "J4"
 			(at 127 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3271,7 +3271,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "J8")
+					(reference "J4")
 					(unit 2)
 				)
 			)
@@ -3288,7 +3288,7 @@
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "0901c094-284c-4a20-828e-cef4b836dbcf")
-		(property "Reference" "R22"
+		(property "Reference" "R33"
 			(at 90.17 94.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3669,7 +3669,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R22")
+					(reference "R33")
 					(unit 1)
 				)
 			)
@@ -3686,7 +3686,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2f114493-feec-4499-a813-66b9d7ecec0e")
-		(property "Reference" "C21"
+		(property "Reference" "C23"
 			(at 132.72 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4067,7 +4067,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "C21")
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -4084,7 +4084,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4dd7e1d2-89ab-4c74-9e8b-033d46c5117c")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR035"
 			(at 113.03 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4143,7 +4143,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "#PWR029")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -4160,7 +4160,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "53985de1-86ca-44b6-b3d2-8eb4912e18ad")
-		(property "Reference" "R44"
+		(property "Reference" "R32"
 			(at 91.44 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4233,7 +4233,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R44")
+					(reference "R32")
 					(unit 1)
 				)
 			)
@@ -4651,7 +4651,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7f8f62bb-6514-44c6-9542-e26df301f555")
-		(property "Reference" "R23"
+		(property "Reference" "R34"
 			(at 133.35 95.25 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5032,7 +5032,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R23")
+					(reference "R34")
 					(unit 1)
 				)
 			)
@@ -5049,7 +5049,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "84e31020-6b8e-4844-ac7f-25f23700123a")
-		(property "Reference" "R20"
+		(property "Reference" "R27"
 			(at 78.74 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5430,7 +5430,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R20")
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -5447,7 +5447,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8794fb59-9d0f-4d4e-a149-b3dce45f1eb5")
-		(property "Reference" "J8"
+		(property "Reference" "J4"
 			(at 63.5 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5611,7 +5611,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "J8")
+					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -5628,7 +5628,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8c872b7b-dfea-44aa-9cc0-c3301de6134f")
-		(property "Reference" "#PWR074"
+		(property "Reference" "#PWR034"
 			(at 88.9 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -5688,7 +5688,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "#PWR074")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -5705,7 +5705,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8e84d52f-5516-4cdc-92f5-3f98e513aab8")
-		(property "Reference" "R46"
+		(property "Reference" "R29"
 			(at 80.01 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5778,7 +5778,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R46")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -5795,7 +5795,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "95759a0e-9ec9-4d24-8547-2d32ce33ae77")
-		(property "Reference" "R48"
+		(property "Reference" "R35"
 			(at 143.51 147.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5868,7 +5868,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R48")
+					(reference "R35")
 					(unit 1)
 				)
 			)
@@ -5885,7 +5885,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9a27387d-b758-4810-9bf1-06c042dd0e91")
-		(property "Reference" "R21"
+		(property "Reference" "R28"
 			(at 78.74 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6266,7 +6266,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R21")
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -6283,7 +6283,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9aa9c7be-7c9e-40f4-9b92-8bde0af6f340")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR036"
 			(at 131.064 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6342,7 +6342,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "#PWR030")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -6359,7 +6359,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a977172d-3e20-46f0-b19a-2c66dd196df9")
-		(property "Reference" "R49"
+		(property "Reference" "R36"
 			(at 143.51 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6432,7 +6432,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R49")
+					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -6449,7 +6449,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e87e40f8-a7c3-44f3-8b96-9c9c14cc69e4")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR033"
 			(at 48.26 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6508,7 +6508,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "#PWR028")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -6525,7 +6525,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ec334ee7-3e4c-4858-ac74-468fb54b4001")
-		(property "Reference" "R47"
+		(property "Reference" "R30"
 			(at 80.01 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6598,7 +6598,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "R47")
+					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -6616,7 +6616,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ff8286d3-3b4a-45b2-acd8-aebf3811f1d2")
-		(property "Reference" "U6"
+		(property "Reference" "U8"
 			(at 102.87 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7015,7 +7015,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/7e1b6881-5397-4e63-a3a4-e59057296489"
-					(reference "U6")
+					(reference "U8")
 					(unit 1)
 				)
 			)

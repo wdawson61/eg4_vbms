@@ -1144,7 +1144,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a938a0e-aaf7-48ac-839e-cd965b65c4c3")
-		(property "Reference" "C54"
+		(property "Reference" "C25"
 			(at 74.29 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1525,7 +1525,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "C54")
+					(reference "C25")
 					(unit 1)
 				)
 			)
@@ -1542,7 +1542,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5d1f3aba-326d-425c-9c84-f2c2b97a4d84")
-		(property "Reference" "C22"
+		(property "Reference" "C24"
 			(at 46.35 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1923,7 +1923,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "C22")
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -1940,7 +1940,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "72c00e42-9fcd-4f1b-a1e6-8794bc8ad277")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR040"
 			(at 73.66 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2000,7 +2000,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "#PWR034")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -2017,7 +2017,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7adac859-f87d-447f-b901-129f5fbaf251")
-		(property "Reference" "D17"
+		(property "Reference" "D8"
 			(at 68.58 83.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2404,7 +2404,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "D17")
+					(reference "D8")
 					(unit 1)
 				)
 			)
@@ -2819,7 +2819,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c447408f-3947-4d4c-8401-f8882fd3e88c")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR038"
 			(at 63.5 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2879,7 +2879,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "#PWR032")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -2896,7 +2896,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c9a86aab-9d13-453f-a0e0-780f1f1a1096")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR039"
 			(at 68.58 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -2956,7 +2956,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "#PWR033")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -2973,7 +2973,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e869ad0a-aa38-44cc-a1ae-6b9f849004db")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR037"
 			(at 45.72 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -3033,7 +3033,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "#PWR031")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -3050,7 +3050,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ed1a3908-5064-4fe2-81d6-d3faf3da4e8b")
-		(property "Reference" "R24"
+		(property "Reference" "R37"
 			(at 48.26 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3431,7 +3431,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "R24")
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -3448,7 +3448,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f7c42725-c94d-4b1c-939b-58aa29497bcb")
-		(property "Reference" "R25"
+		(property "Reference" "R38"
 			(at 53.34 115.57 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3829,7 +3829,7 @@
 		(instances
 			(project "vbms-board"
 				(path "/15f89055-a991-4b79-96e4-2d5845f8b3f7/2652615c-8e48-42ec-9d68-d32b825593e1"
-					(reference "R25")
+					(reference "R38")
 					(unit 1)
 				)
 			)
